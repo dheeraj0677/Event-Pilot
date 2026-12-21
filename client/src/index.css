@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-navy-700;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Event banner geometric accents */
+.banner-navy {
+  background: linear-gradient(135deg, #061224 0%, #0b1f3a 55%, #1e416e 100%);
+}
+.banner-burgundy {
+  background: linear-gradient(135deg, #501222 0%, #7a1c33 55%, #a63a57 100%);
+}
+.banner-teal {
+  background: linear-gradient(135deg, #0b1f3a 0%, #0f766e 65%, #14b8a6 100%);
+}
+.banner-indigo {
+  background: linear-gradient(135deg, #0b1f3a 0%, #312e81 60%, #4338ca 100%);
+}
+.banner-amber {
+  background: linear-gradient(135deg, #451a03 0%, #92400e 60%, #b45309 100%);
+}
+.banner-slate {
+  background: linear-gradient(135deg, #0f172a 0%, #334155 60%, #475569 100%);
+}
+
+/* Print layout for verifiable EventPilot certificates */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .certificate-sheet {
+    box-shadow: none !important;
+    border: 2px solid #0b1f3a !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    page-break-inside: avoid;
+  }
+}

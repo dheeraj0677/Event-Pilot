@@ -1,0 +1,356 @@
+openapi: 3.1.0
+info:
+  title: EventPilot API
+  version: 1.0.0
+  description: >
+    Smart College Event Management & Operations Platform REST API (VIT-AP CSE3001).
+    State-changing cookie-authenticated requests require the `X-CSRF-Token` header matching the `ep_csrf` cookie.
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Local Development API
+tags:
+  - name: Auth
+  - name: Categories
+  - name: Events
+  - name: Teams
+  - name: Registrations
+  - name: Waitlist
+  - name: QR & Attendance
+  - name: Volunteers
+  - name: Judges & Evaluations
+  - name: Analytics & Exports
+  - name: Notifications
+  - name: Admin
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: ep_access
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+paths:
+  /health:
+    get:
+      tags: [Auth]
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy
+  /auth/csrf:
+    get:
+      tags: [Auth]
+      summary: Issue CSRF cookie and token
+      responses:
+        '200': { description: CSRF token issued }
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a student account (ignores any supplied role)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                department: { type: string }
+                rollNumber: { type: string }
+                phone: { type: string }
+      responses:
+        '201': { description: Account created }
+        '409': { description: Email or roll number already exists }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login and set HttpOnly access/refresh cookies
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200': { description: Authenticated }
+        '401': { description: Invalid credentials }
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Rotate refresh token and issue new access cookie
+      responses:
+        '200': { description: Refreshed }
+        '401': { description: Expired or reused refresh token }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke refresh token family and clear cookies
+      responses:
+        '200': { description: Logged out }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current authenticated user profile and summary
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: User profile }
+    patch:
+      tags: [Auth]
+      summary: Update own profile
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Profile updated }
+  /categories:
+    get:
+      tags: [Categories]
+      summary: List event categories
+      responses:
+        '200': { description: Category list }
+    post:
+      tags: [Categories]
+      summary: Create category (Admin only)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Created }
+  /events:
+    get:
+      tags: [Events]
+      summary: Search and filter public events
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: participationType
+          schema: { type: string, enum: [individual, team] }
+      responses:
+        '200': { description: Paginated events }
+    post:
+      tags: [Events]
+      summary: Create draft event (Organizer/Admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Draft event created }
+  /events/mine:
+    get:
+      tags: [Events]
+      summary: List events owned by organizer (all for admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Managed events }
+  /events/{id}:
+    get:
+      tags: [Events]
+      summary: Get event by ID or slug
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Event details }
+    patch:
+      tags: [Events]
+      summary: Update event (Owner/Admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Event updated }
+    delete:
+      tags: [Events]
+      summary: Delete draft event with zero registrations
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Draft deleted }
+  /events/{id}/status:
+    patch:
+      tags: [Events]
+      summary: Transition event lifecycle status
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Status updated }
+        '400': { description: Invalid status transition }
+  /events/{id}/poster:
+    post:
+      tags: [Events]
+      summary: Upload PNG/JPEG/WebP poster to GridFS (max 2MB)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Poster uploaded }
+    get:
+      tags: [Events]
+      summary: Stream poster image from GridFS
+      responses:
+        '200': { description: Image bytes }
+  /events/{id}/leaderboard:
+    get:
+      tags: [Judges & Evaluations]
+      summary: Ranked leaderboard (public if published)
+      responses:
+        '200': { description: Leaderboard }
+        '403': { description: Not published yet }
+  /events/{eventId}/teams:
+    post:
+      tags: [Teams]
+      summary: Create team for team-based event
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Team created with invite code }
+  /teams/join:
+    post:
+      tags: [Teams]
+      summary: Join forming team via invite code
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Joined team }
+  /events/{eventId}/registrations:
+    post:
+      tags: [Registrations]
+      summary: Register individual or team (atomic capacity or waitlist)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Confirmed or waitlisted }
+        '409': { description: Duplicate registration }
+    get:
+      tags: [Registrations]
+      summary: List event registrations (Owner/Admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Registrations roster }
+  /registrations/{id}/cancel:
+    post:
+      tags: [Registrations]
+      summary: Cancel eligible registration and trigger smart waitlist promotion
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Cancelled }
+  /events/{eventId}/waitlist:
+    get:
+      tags: [Waitlist]
+      summary: Get waitlist queue and active offers (Owner/Admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Waitlist entries }
+  /waitlist/{entryId}/accept:
+    post:
+      tags: [Waitlist]
+      summary: Accept active waitlist offer
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Confirmed & QR pass issued }
+  /waitlist/{entryId}/decline:
+    post:
+      tags: [Waitlist]
+      summary: Decline active waitlist offer
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Seat passed to next entry }
+  /waitlist/{entryId}/promote:
+    post:
+      tags: [Waitlist]
+      summary: Organizer override promote with mandatory audit reason
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Promoted }
+  /qr-passes/mine:
+    get:
+      tags: [QR & Attendance]
+      summary: List student QR passes with rendered data URLs
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: QR passes }
+  /attendance/scan:
+    post:
+      tags: [QR & Attendance]
+      summary: Verify opaque QR pass token and record atomic check-in
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Checked in }
+        '409': { description: ALREADY_CHECKED_IN }
+        '403': { description: Unassigned or scanner disabled }
+  /events/{eventId}/criteria:
+    get:
+      tags: [Judges & Evaluations]
+      summary: Get event evaluation criteria
+      responses:
+        '200': { description: Criteria list }
+    put:
+      tags: [Judges & Evaluations]
+      summary: Configure evaluation criteria
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Saved }
+  /judge/events/{eventId}/evaluations/{registrationId}:
+    put:
+      tags: [Judges & Evaluations]
+      summary: Save draft or submit & lock evaluation
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Saved or submitted }
+        '409': { description: Evaluation locked }
+  /events/{eventId}/results/publish:
+    post:
+      tags: [Judges & Evaluations]
+      summary: Publish leaderboard & generate certificates (detects unresolved ties)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Published }
+        '409': { description: UNRESOLVED_TIES }
+  /events/{eventId}/export/registrations.csv:
+    get:
+      tags: [Analytics & Exports]
+      summary: Formula-safe participants CSV export
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV file }
+  /events/{eventId}/export/attendance.csv:
+    get:
+      tags: [Analytics & Exports]
+      summary: Formula-safe attendance CSV export
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV file }
+  /events/{eventId}/export/results.csv:
+    get:
+      tags: [Analytics & Exports]
+      summary: Formula-safe results CSV export
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV file }
+  /admin/analytics:
+    get:
+      tags: [Admin]
+      summary: Platform-wide live MongoDB aggregation analytics
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Platform stats }
+  /admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: Immutable audit logs
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Audit entries }
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: List user notifications with unread count
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Notifications }
+  /certificates/verify/{code}:
+    get:
+      tags: [Registrations]
+      summary: Public certificate verification
+      responses:
+        '200': { description: Authentic certificate details }
