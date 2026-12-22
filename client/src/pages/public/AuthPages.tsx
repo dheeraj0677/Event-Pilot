@@ -111,7 +111,7 @@ export function LoginPage() {
                   setPassword(acc.pass);
                   setError('');
                 }}
-                className="px-3 py-1 text-[11px] font-medium rounded-full border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:border-cyan-400/60 hover:text-cyan-200 transition"
+                className="px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider rounded-sm border border-[#4A443B] bg-[#0F0E0C] text-[#F4EEE2] hover:border-[#E6A91A] hover:text-[#E6A91A] transition"
               >
                 {acc.label}
               </button>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Compass, FlaskConical } from 'lucide-react';
 import { getDashboardPathForRole, useAuth } from '../../context/AuthContext';
 import { UserRole } from '../../types';
 import { Button, Modal, PageSkeleton } from '../ui';
@@ -8,23 +7,15 @@ import { Button, Modal, PageSkeleton } from '../ui';
 export function BrandMark({ light = true }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
-      <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.35)]">
-        <Compass className="h-5 w-5" strokeWidth={2.5} />
+      <div className="h-9 w-9 bg-[#D9381E] border-[1.5px] border-[#0B0A08] text-[#FAF6EE] flex items-center justify-center font-poster text-lg leading-none shadow-[2px_2px_0_0_#E6A91A]">
+        EP
       </div>
       <div className="leading-none">
-        <div
-          className={`font-display font-extrabold text-base tracking-tight ${
-            light ? 'text-white' : 'text-slate-900'
-          }`}
-        >
-          Event<span className={light ? 'text-cyan-400' : 'text-cyan-600'}>Pilot</span>
+        <div className={`font-poster text-lg tracking-wide ${light ? 'text-[#F4EEE2]' : 'text-[#11100E]'}`}>
+          EVENTPILOT
         </div>
-        <div
-          className={`text-[10px] font-medium tracking-[0.18em] uppercase ${
-            light ? 'text-slate-400' : 'text-slate-500'
-          }`}
-        >
-          Campus Ops
+        <div className={`font-mono text-[9px] font-semibold tracking-[0.2em] uppercase ${light ? 'text-[#E6A91A]' : 'text-[#595247]'}`}>
+          Live Campus Desk
         </div>
       </div>
     </div>
@@ -34,11 +25,10 @@ export function BrandMark({ light = true }: { light?: boolean }) {
 export function DemoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      title="Seeded demonstration data"
-      className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 whitespace-nowrap"
+      title="Sample demonstration data"
+      className="inline-flex items-center rounded-sm bg-[#E6A91A] text-[#11100E] border border-[#0B0A08] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap"
     >
-      <FlaskConical className="h-3 w-3" />
-      {compact ? 'Demo' : 'Demo Data'}
+      {compact ? 'SAMPLE' : 'SAMPLE DATA'}
     </span>
   );
 }
@@ -93,7 +83,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-slate-300 mb-6">{message}</p>
+      <p className="text-sm text-[#D4C5A8] mb-6">{message}</p>
       <div className="flex justify-end gap-2">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           Cancel

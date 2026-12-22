@@ -25,9 +25,9 @@ ChartJS.register(
   Filler
 );
 
-const PALETTE = ['#22D3EE', '#6366F1', '#34D399', '#FBBF24', '#38BDF8', '#94A3B8'];
-const AXIS_TICK = { color: '#94A3B8', font: { size: 11 } };
-const GRID_COLOR = 'rgba(148, 163, 184, 0.10)';
+const PALETTE = ['#D9381E', '#E6A91A', '#1F6E4A', '#F4EEE2', '#4F6D8A', '#8A8072'];
+const AXIS_TICK = { color: '#B5AB9A', font: { size: 11, family: 'IBM Plex Mono' } };
+const GRID_COLOR = 'rgba(244, 238, 226, 0.08)';
 
 export function TrendLineChart({
   labels,
@@ -47,14 +47,15 @@ export function TrendLineChart({
             {
               label,
               data: values,
-              borderColor: '#22D3EE',
-              backgroundColor: 'rgba(34, 211, 238, 0.12)',
+              borderColor: '#E6A91A',
+              backgroundColor: 'rgba(230, 169, 26, 0.14)',
               fill: true,
-              tension: 0.38,
-              pointRadius: 3,
-              pointBackgroundColor: '#38BDF8',
-              pointBorderColor: '#060A14',
-              pointBorderWidth: 2,
+              tension: 0.25,
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointBackgroundColor: '#D9381E',
+              pointBorderColor: '#11100E',
+              pointBorderWidth: 1.5,
             },
           ],
         }}
@@ -89,16 +90,16 @@ export function CapacityBarChart({
     {
       label,
       data: values,
-      backgroundColor: '#22D3EE',
-      borderRadius: 6,
+      backgroundColor: '#D9381E',
+      borderRadius: 0,
     },
   ];
   if (secondaryValues) {
     datasets.push({
       label: secondaryLabel,
       data: secondaryValues,
-      backgroundColor: 'rgba(148, 163, 184, 0.25)',
-      borderRadius: 6,
+      backgroundColor: 'rgba(244, 238, 226, 0.18)',
+      borderRadius: 0,
     });
   }
   return (
@@ -108,7 +109,7 @@ export function CapacityBarChart({
         options={{
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { color: '#CBD5E1', boxWidth: 12 } } },
+          plugins: { legend: { position: 'bottom', labels: { color: '#D4C5A8', boxWidth: 12 } } },
           scales: {
             y: { beginAtZero: true, ticks: { ...AXIS_TICK, precision: 0 }, grid: { color: GRID_COLOR } },
             x: { ticks: AXIS_TICK, grid: { display: false } },
@@ -136,16 +137,16 @@ export function DistributionDoughnutChart({
               data: values,
               backgroundColor: PALETTE.slice(0, Math.max(labels.length, 1)),
               borderWidth: 2,
-              borderColor: '#090F1D',
+              borderColor: '#1A1815',
             },
           ],
         }}
         options={{
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '66%',
+          cutout: '58%',
           plugins: {
-            legend: { position: 'bottom', labels: { color: '#CBD5E1', boxWidth: 12, padding: 14 } },
+            legend: { position: 'bottom', labels: { color: '#D4C5A8', boxWidth: 12, padding: 14 } },
           },
         }}
       />

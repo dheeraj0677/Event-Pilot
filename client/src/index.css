@@ -4,121 +4,165 @@
 
 @layer base {
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     scroll-behavior: smooth;
     color-scheme: dark;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  }
-
   body {
-    background-color: #060a14;
-    color: #e2e8f0;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.14), transparent 70%),
-      radial-gradient(ellipse 60% 45% at 85% 15%, rgba(99, 102, 241, 0.08), transparent 65%);
-    background-attachment: fixed;
+    background-color: #11100e;
+    color: #f4eee2;
   }
 
   :focus-visible {
-    outline: 2px solid rgba(34, 211, 238, 0.8);
+    outline: 2px solid #e6a91a;
     outline-offset: 2px;
   }
 
   select option {
-    background-color: #0b1222;
-    color: #f1f5f9;
+    background-color: #1a1815;
+    color: #f4eee2;
   }
+}
+
+.font-poster {
+  font-family: 'Anton', 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle institutional grid background */
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Tactile risograph / screen-print grain texture (very subtle) */
+.print-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Dark glass bento surface */
-.glass-surface {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(9, 15, 29, 0.90) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.13);
-  box-shadow: 0 10px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+/* Offset poster card */
+.poster-card {
+  background-color: #1a1815;
+  border: 1.5px solid #332f29;
+  box-shadow: 4px 4px 0 0 #0b0a08;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
 }
 
-.glass-surface-hover:hover {
-  border-color: rgba(34, 211, 238, 0.36);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 18px 48px -12px rgba(14, 165, 233, 0.22);
+.poster-card-hover:hover {
+  transform: translate(-2px, -2px);
+  border-color: #e6a91a;
+  box-shadow: 6px 6px 0 0 #d9381e;
 }
 
-/* Subtle pulse ring for live status indicators */
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
-  50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0); }
-}
-.pulse-dot {
-  animation: pulseGlow 2.4s infinite;
+.cream-card {
+  background-color: #f4eee2;
+  color: #11100e;
+  border: 2px solid #11100e;
+  box-shadow: 5px 5px 0 0 #11100e;
 }
 
-/* Dark scrollbars */
+/* Horizontal festival marquee ticker */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Bold print scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #060a14;
+  background: #0b0a08;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
-  border-radius: 9999px;
+  background: #3d3830;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.45);
+  background: #d9381e;
 }
 
-/* Event banners — deep institutional luminous gradients */
+/* Event banner print blocks — solid poster colors, zero neon blur */
 .banner-navy {
-  background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
-    linear-gradient(135deg, #060b16 0%, #0d1a33 55%, #0c2c4d 100%);
+  background-color: #1b2838;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 238, 226, 0.04) 0px,
+    rgba(244, 238, 226, 0.04) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 .banner-burgundy {
-  background: radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.4), transparent 55%),
-    linear-gradient(135deg, #0a0c1c 0%, #171e42 55%, #1e2959 100%);
+  background-color: #d9381e;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(17, 16, 14, 0.08) 0px,
+    rgba(17, 16, 14, 0.08) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 .banner-teal {
-  background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.35), transparent 55%),
-    linear-gradient(135deg, #051116 0%, #0b2630 60%, #0e3a42 100%);
+  background-color: #1f6e4a;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 238, 226, 0.06) 0px,
+    rgba(244, 238, 226, 0.06) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 .banner-indigo {
-  background: radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.4), transparent 55%),
-    linear-gradient(135deg, #070a18 0%, #181a40 60%, #24215a 100%);
+  background-color: #262344;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(230, 169, 26, 0.08) 0px,
+    rgba(230, 169, 26, 0.08) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 .banner-amber {
-  background: radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.28), transparent 55%),
-    linear-gradient(135deg, #140d05 0%, #291b09 60%, #3d280c 100%);
+  background-color: #c98f10;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(17, 16, 14, 0.08) 0px,
+    rgba(17, 16, 14, 0.08) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 .banner-slate {
-  background: radial-gradient(circle at 85% 20%, rgba(148, 163, 184, 0.28), transparent 55%),
-    linear-gradient(135deg, #070b14 0%, #162033 60%, #243047 100%);
+  background-color: #2c2823;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 238, 226, 0.05) 0px,
+    rgba(244, 238, 226, 0.05) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }
 
-/* Override light utility classes inside dark theme cleanly for consistent SaaS polish */
+/* Crisp dark ink tables */
 .dark-card-table thead {
-  background-color: rgba(15, 23, 42, 0.9);
-  color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.14);
+  background-color: #0f0e0c;
+  color: #b5ab9a;
+  border-bottom: 1.5px solid #332f29;
 }
 .dark-card-table tbody tr {
-  border-color: rgba(148, 163, 184, 0.09);
+  border-color: #2a2621;
 }
 .dark-card-table tbody tr:hover {
-  background-color: rgba(34, 211, 238, 0.04);
+  background-color: rgba(230, 169, 26, 0.06);
 }
 
 /* Print layout for formal white certificates */
@@ -128,7 +172,6 @@
   }
   body {
     background: #ffffff !important;
-    background-image: none !important;
     color: #0f172a !important;
   }
   .no-print {
@@ -136,12 +179,12 @@
   }
   .certificate-sheet {
     box-shadow: none !important;
-    border: 2px solid #0b1f3a !important;
+    border: 2px solid #11100e !important;
     margin: 0 !important;
     width: 100% !important;
     max-width: none !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #11100e !important;
     page-break-inside: avoid;
   }
 }

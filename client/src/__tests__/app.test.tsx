@@ -35,7 +35,7 @@ describe('EventPilot UI components & pages', () => {
     );
     expect(screen.getByText('Registration Open')).toBeInTheDocument();
     expect(screen.getByText('Waitlisted')).toBeInTheDocument();
-    expect(screen.getByText('Demo Data')).toBeInTheDocument();
+    expect(screen.getByText('SAMPLE DATA')).toBeInTheDocument();
   });
 
   it('renders StatCard, EmptyState, and ErrorState', () => {
