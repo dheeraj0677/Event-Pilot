@@ -83,7 +83,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
 
   // 1. Core privileged accounts
   const admin = await User.create({
-    name: 'Dr. Annapureddy Admin',
+    name: 'EventPilot Administrator',
     email: 'admin@eventpilot.demo',
     passwordHash: adminHash,
     role: 'admin',

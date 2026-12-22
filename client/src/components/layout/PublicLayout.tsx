@@ -59,7 +59,7 @@ export function PublicLayout() {
           <div>
             <BrandMark />
             <p className="text-xs text-slate-500 mt-3 max-w-xs">
-              Smart College Event Management &amp; Operations Platform built for VIT-AP University (CSE3001 – Agile Development Process).
+              Smart College Event Management &amp; Operations Platform for modern campus events, check-ins, and judging workflows.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-8 text-xs text-slate-600">
@@ -70,10 +70,10 @@ export function PublicLayout() {
               <Link to="/login" className="block hover:text-navy-900">Role Portals</Link>
             </div>
             <div className="space-y-2">
-              <div className="font-semibold text-navy-900 uppercase tracking-wider">Project Team</div>
-              <div>Gopi Setty Lakshmi Dheeraj (24BCE7156)</div>
-              <div>Posina Susrusha (24BCE7249)</div>
-              <div>Manepalli Naga Varshitha (24BCE7849)</div>
+              <div className="font-semibold text-navy-900 uppercase tracking-wider">Team</div>
+              <div>Gopi Setty Lakshmi Dheeraj</div>
+              <div>Posina Susrusha</div>
+              <div>Manepalli Naga Varshitha</div>
             </div>
           </div>
         </div>

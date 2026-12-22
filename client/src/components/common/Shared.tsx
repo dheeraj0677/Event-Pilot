@@ -30,7 +30,7 @@ export function BrandMark({ light = false }: { light?: boolean }) {
 export function DemoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      title="Seeded demonstration data for CSE3001 evaluation"
+      title="Seeded demonstration data"
       className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-800 whitespace-nowrap"
     >
       <FlaskConical className="h-3 w-3" />

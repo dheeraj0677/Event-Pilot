@@ -3,7 +3,7 @@ info:
   title: EventPilot API
   version: 1.0.0
   description: >
-    Smart College Event Management & Operations Platform REST API (VIT-AP CSE3001).
+    Smart College Event Management & Operations Platform REST API.
     State-changing cookie-authenticated requests require the `X-CSRF-Token` header matching the `ep_csrf` cookie.
 servers:
   - url: http://localhost:5000/api/v1

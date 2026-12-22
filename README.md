@@ -8,60 +8,51 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-0F766E?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-7A1C33?style=flat-square)](docs/openapi.yaml)
 
-EventPilot is a full-stack modular monolithic web application built for **VIT-AP University** under **CSE3001 – Agile Development Process**. It manages the complete lifecycle of college events — from draft creation and publishing to atomic capacity registration, smart waitlist promotion, PII-free QR attendance verification, volunteer shifts, multi-judge evaluation, tie-breaker-aware leaderboards, verifiable certificates, live analytics, and notifications.
+EventPilot is a full-stack event operations platform designed for modern college campuses. It centralizes the complete lifecycle of campus events — from publishing and limited-seat registrations to automated waitlist promotion, encrypted QR check-ins, volunteer shift coordination, multi-judge scoring, leaderboards, digital certificates, live analytics, and notifications.
 
 ---
 
-## Project & Team Information
+## Core Features
 
-| Field | Details |
+| Module | Capabilities |
 |---|---|
-| **University** | VIT-AP University |
-| **Course** | CSE3001 – Agile Development Process |
-| **Faculty** | Annapureddy V N Reddy |
-| **Repository** | [github.com/dheeraj0677/Event-Pilot](https://github.com/dheeraj0677/Event-Pilot) |
-| **Methodology** | Agile Scrum (4 two-week sprints, 8-week schedule) |
-| **Team Members** | 1. Gopi Setty Lakshmi Dheeraj – `24BCE7156`<br>2. Posina Susrusha – `24BCE7249`<br>3. Manepalli Naga Varshitha – `24BCE7849` |
+| **Authentication & RBAC** | Five dedicated role portals (`admin`, `organizer`, `student`, `judge`, `volunteer`) backed by `HttpOnly` JWT cookies, rotating hashed refresh tokens with reuse detection, double-submit CSRF protection, `bcryptjs` hashing, and instant account suspension |
+| **Event Management** | Full lifecycle state machine (`draft → published → registration_open → full → completed / cancelled`), GridFS poster uploads (PNG/JPEG/WebP up to 2 MB, magic-byte verified), individual & team formats, and configurable capacity rules |
+| **Registration & Teams** | Atomic capacity claims using MongoDB replica-set transactions, partial unique indexes to prevent duplicate entries, invite-code team formation, and locked rosters on submission |
+| **Smart Waitlist Engine** | Automated seat holds (`heldSeats`) with expiring offer deadlines, lazy expiry checks + 60 s background sweep, non-splitting team capacity (`skip_to_fit` / `strict_fifo`), and audited organizer overrides |
+| **QR Passes & Attendance** | Opaque 256-bit `ep1.<token>` QR passes containing zero personal data, SHA-256 lookup hash + AES-256-GCM owner encryption, live camera scanner (`html5-qrcode`), manual search/token fallback, duplicate-scan prevention, and audited corrections |
+| **Volunteer Operations** | Shift and desk station allocation with `canScanQR` permission gating and task status tracking (`assigned → in_progress → completed`) |
+| **Judging & Leaderboards** | Configurable evaluation criteria, server-computed totals, submission locking with audited reopen history, multi-judge averages, explicit tie detection, organizer-defined tie-breakers, and printable verifiable certificates |
+| **Analytics & Exports** | Live Chart.js dashboards powered by MongoDB aggregation pipelines, plus formula-safe RFC-4180 CSV exports for participants, attendance, and results |
+| **Notifications** | In-app Notification Centre with unread counters, read states, deep links, and optional env-gated SMTP email dispatch |
 
 ---
 
-## Core Modules & Features
-
-| Module | Highlights |
-|---|---|
-| **1. Auth & 5-Role RBAC** | `admin`, `organizer`, `student`, `judge`, `volunteer` portals; `HttpOnly` JWT access cookies, rotating hashed refresh tokens with reuse detection, double-submit CSRF (`X-CSRF-Token`), `bcryptjs` hashing, instant suspension enforcement |
-| **2. Event Management** | Full lifecycle FSM (`draft → published → registration_open → full → completed / cancelled`), GridFS poster uploads (PNG/JPEG/WebP, max 2 MB, magic-byte checked, SVG blocked), individual & team formats, informational fee field |
-| **3. Registration & Teams** | Atomic capacity enforcement via MongoDB replica-set transactions, partial unique indexes against duplicates, invite-code team creation/joining, locked rosters on submission |
-| **4. Smart Waitlist Engine** | Automated seat holds (`heldSeats`) with configurable expiring offers, lazy expiry checks + 60 s background sweep, non-splitting team capacity (`skip_to_fit` / `strict_fifo`), audited organizer overrides |
-| **5. QR Passes & Attendance** | Opaque 256-bit `ep1.<token>` QR passes (zero PII inside QR), SHA-256 lookup hash + AES-256-GCM owner display encryption, `html5-qrcode` camera scanner, manual token & participant search fallback, atomic duplicate-scan prevention, audited corrections |
-| **6. Volunteer Management** | Assign volunteers with stations, time shifts, and `canScanQR` permission gating; live task progress tracking (`assigned → in_progress → completed`) |
-| **7. Judging & Leaderboard** | Configurable rubric criteria, server-computed totals, submission locking & audited reopen history, mean aggregation across judges, explicit tie detection, organizer-configured tie-breaker rules, printable verifiable certificates |
-| **8. Analytics & Exports** | Live Chart.js Admin & Organizer dashboards backed directly by MongoDB aggregations (demo data labeled clearly), formula-safe RFC-4180 CSV exports for participants, attendance, and results |
-| **9. Notifications** | In-app Notification Centre with read/unread state & action links, plus optional env-gated SMTP email dispatch via Nodemailer |
-
----
-
-## Repository Structure
+## Architecture & Repository Layout
 
 ```text
 Event-Pilot/
-├── client/                 # React 18 + Vite + TypeScript + Tailwind CSS frontend (Vercel)
+├── client/                 # React 18 + Vite + TypeScript + Tailwind CSS (Vercel)
 │   ├── src/components/     # UI primitives, Chart.js wrappers, layouts, route guards
+│   ├── src/context/        # Authentication & session context
+│   ├── src/lib/            # Axios client (CSRF + single-flight refresh) & formatters
 │   ├── src/pages/          # Public, Student, Organizer, Volunteer, Judge & Admin portals
-│   ├── src/lib/            # Axios client (CSRF + single-flight refresh) & helpers
-│   ├── src/__tests__/      # Vitest + React Testing Library tests
-│   └── vercel.json         # SPA routing rewrite config
-├── server/                 # Node.js + Express 4 + TypeScript + Mongoose 8 API (Render)
+│   ├── src/types/          # Shared frontend TypeScript DTOs
+│   ├── src/__tests__/      # Vitest + React Testing Library suite
+│   └── vercel.json         # SPA rewrite rules
+├── server/                 # Node.js + Express 4 + TypeScript + Mongoose 8 (Render)
 │   ├── src/config/         # Env validation, MongoDB/GridFS setup, redacted Pino logger
+│   ├── src/controllers/    # Thin REST controllers
+│   ├── src/jobs/           # Waitlist offer expiry sweep job
 │   ├── src/middleware/     # Auth, RBAC, CSRF, Zod validation, rate limiting, uploads
-│   ├── src/models/         # 18 Mongoose schemas & partial unique indexes
-│   ├── src/services/       # Transactional domain logic & analytics aggregations
-│   ├── src/controllers/    # Thin HTTP adapters
-│   ├── src/routes/         # Modular REST routers under /api/v1
-│   ├── src/seeds/          # Idempotent demo seed (CodeVerse 2027, HackSprint 2027, etc.)
-│   └── tests/              # Vitest + Supertest integration, concurrency & security suites
-├── docs/                   # Architecture, Schema/ERD, API/OpenAPI, Agile & Deployment docs
-├── .env.example            # Root environment variable reference
+│   ├── src/models/         # 18 Mongoose models & indexes
+│   ├── src/routes/         # Modular Express routers (/api/v1)
+│   ├── src/seeds/          # Idempotent sample dataset seeder
+│   ├── src/services/       # Core transactional business logic & analytics
+│   ├── src/utils/          # Crypto, CSV safety, errors, pagination, transactions
+│   └── tests/              # Vitest + Supertest integration & concurrency suites
+├── docs/                   # Architecture, Schema/ERD, API/OpenAPI, Testing & Deploy docs
+├── .env.example            # Root environment variable template
 └── package.json            # Root orchestrator scripts
 ```
 
@@ -69,23 +60,23 @@ Event-Pilot/
 
 ## Tech Stack
 
-- **Frontend (`client/`):** React 18, Vite 6, TypeScript, Tailwind CSS, React Router 6, Axios, Chart.js (`react-chartjs-2`), `html5-qrcode`, Lucide Icons, Sonner toasts
-- **Backend (`server/`):** Node.js, Express 4, TypeScript, Mongoose 8, Zod, JWT (`HttpOnly` cookies + rotating refresh tokens), `bcryptjs`, Helmet, CORS allowlist, `express-rate-limit`, Multer, MongoDB GridFS, `qrcode`, Pino, Swagger UI (`docs/openapi.yaml`), optional Nodemailer SMTP
-- **Database:** MongoDB Atlas (M0 replica set) — or zero-setup `mongodb-memory-server` replica set (`USE_IN_MEMORY_DB=true`, dev/demo only — blocked in production; requires Microsoft VC++ 2015–2022 x64 Redistributable on Windows)
-- **Testing:** Vitest, Supertest, React Testing Library, `@testing-library/jest-dom`, Postman-compatible OpenAPI 3.1
+- **Frontend:** React 18, Vite 6, TypeScript, Tailwind CSS, React Router 6, Axios, Chart.js, `html5-qrcode`, Lucide Icons, Sonner
+- **Backend:** Node.js, Express 4, TypeScript, Mongoose 8, Zod, JWT (`HttpOnly` cookies), `bcryptjs`, Helmet, CORS allowlist, `express-rate-limit`, Multer, MongoDB GridFS, `qrcode`, Pino, Swagger UI, optional Nodemailer
+- **Database:** MongoDB Atlas (M0 replica set) or local replica set (`USE_IN_MEMORY_DB=true` for offline dev only)
+- **Testing:** Vitest, Supertest, React Testing Library, OpenAPI 3.1 (Postman-compatible)
 
-> **Compatibility Notes:**
-> - `bcryptjs` (pure JS, cost 12) is used instead of native `bcrypt` to avoid native build issues on Windows / Node.js 24 while producing standard Blowfish hashes.
-> - Official `@rollup/wasm-node` is pinned via npm `overrides` so Vite and Vitest run cleanly on environments where native `.node` addons are blocked by Windows Application Control.
-> - Event posters persist in MongoDB **GridFS** (no paid storage API keys required, survives Render restarts).
+> **Platform Notes:**
+> - `bcryptjs` (pure JS, cost 12) avoids native build toolchain requirements on Windows / Node.js 24 while producing standard Blowfish hashes.
+> - Official `@rollup/wasm-node` is configured via npm `overrides` for portable Vite/Vitest builds without native `.node` addons.
+> - Uploaded event posters are stored in MongoDB **GridFS**, avoiding ephemeral filesystem loss and paid storage keys.
 
 ---
 
-## Quick Start (Local Development)
+## Getting Started
 
 ### Prerequisites
-- **Node.js 20+** (verified on `v24.22.0`) & **npm 10+**
-- **MongoDB Atlas M0 URI** *(recommended on Windows)* — **or** local MongoDB / `USE_IN_MEMORY_DB=true` (requires VC++ 2015–2022 x64 Redistributable on Windows)
+- **Node.js 20+** & **npm 10+**
+- **MongoDB Atlas M0 URI** *(recommended)* — or local MongoDB replica set (`USE_IN_MEMORY_DB=true` on Windows requires the Microsoft Visual C++ 2015–2022 x64 Redistributable)
 
 ### 1. Clone & Install
 ```bash
@@ -99,87 +90,81 @@ npm run install:all
 cp server/.env.example server/.env
 cp client/.env.example client/.env
 ```
-Update `server/.env` with your MongoDB Atlas URIs and strong 32+ character random secrets:
+Set your database URIs and strong 32+ character secrets in `server/.env`:
 ```env
 USE_IN_MEMORY_DB=false
 MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/eventpilot?retryWrites=true&w=majority
 TEST_MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/eventpilot_test?retryWrites=true&w=majority
 ```
-*(Allowlist your current IP in **MongoDB Atlas → Network Access**. The test harness enforces a safety guard requiring `TEST_MONGODB_URI`'s database name to include `test`.)*
+*(Ensure your IP is allowlisted in MongoDB Atlas → Network Access. The test suite enforces a guard requiring `TEST_MONGODB_URI`'s database name to contain `test`.)*
 
-### 3. Seed Demo Data
+### 3. Seed Sample Data
 ```bash
 npm run seed
-# or reset demo database cleanly:
+# Reset and re-seed cleanly:
 npm --prefix server run seed -- --reset
 ```
-*(When using `USE_IN_MEMORY_DB=true`, demo data auto-seeds on startup if empty.)*
 
-### 4. Start Frontend & Backend
+### 4. Run Locally
 ```bash
 npm run dev
 ```
-- **Frontend:** `http://localhost:5173` (Vite proxies `/api` → `:5000`)
-- **Backend API:** `http://localhost:5000/api/v1`
+- **Web App:** `http://localhost:5173`
+- **REST API:** `http://localhost:5000/api/v1`
 - **Health Check:** `http://localhost:5000/api/v1/health`
-- **Swagger / OpenAPI Docs:** `http://localhost:5000/api/docs`
+- **API Explorer (Swagger):** `http://localhost:5000/api/docs`
 
 ---
 
-## Development-Only Demo Credentials
+## Development Demo Accounts
 
-> All seeded records carry `isDemoData: true` and show a **Demo Data** badge in the UI. **Never use these accounts in production.**
+> Development-only seeded accounts (all flagged with `isDemoData: true`). **Never use these credentials in production.**
 
-| Role | Email | Password | Highlights |
-|---|---|---|---|
-| **Administrator** | `admin@eventpilot.demo` | `Admin@1234` | Platform analytics, users, categories, audit logs |
-| **Organizer 1** | `organizer1@eventpilot.demo` | `Organizer@1234` | Owns **CodeVerse 2027** & **HackSprint 2027** |
-| **Organizer 2** | `organizer2@eventpilot.demo` | `Organizer@1234` | Owns AI Summit 2026, Cloud Native Workshop, Draft, Cancelled |
-| **Student (Confirmed + Checked-In)** | `student1@eventpilot.demo` | `Student@1234` | Confirmed, QR pass, checked in, leaderboard & certificate (`CERT-CV27-0001`) |
-| **Student (Promoted from Waitlist)** | `student50@eventpilot.demo` | `Student@1234` | Originally waitlisted #1 → promoted → accepted → confirmed + QR pass |
-| **Student (Active Waitlist Offer)** | `student51@eventpilot.demo` | `Student@1234` | Holds an active expiring seat offer on **CodeVerse 2027** |
-| **Student (Waiting)** | `student52@eventpilot.demo` | `Student@1234` | Waiting in smart waitlist queue |
-| **Volunteer 1 (Scanner Enabled)** | `volunteer1@eventpilot.demo` | `Volunteer@1234` | Assigned to CodeVerse 2027 Desk A & HackSprint 2027 |
-| **Volunteer 2 (Scanner Enabled)** | `volunteer2@eventpilot.demo` | `Volunteer@1234` | Assigned to CodeVerse 2027 Desk B |
-| **Judge 1** | `judge1@eventpilot.demo` | `Judge@1234` | Assigned to CodeVerse 2027 & HackSprint 2027 |
-| **Judge 2** | `judge2@eventpilot.demo` | `Judge@1234` | Assigned to CodeVerse 2027 & AI Innovation Summit 2026 |
+| Role | Email | Password |
+|---|---|---|
+| **Admin** | `admin@eventpilot.demo` | `Admin@1234` |
+| **Organizer 1** | `organizer1@eventpilot.demo` | `Organizer@1234` |
+| **Organizer 2** | `organizer2@eventpilot.demo` | `Organizer@1234` |
+| **Student (Confirmed & Checked In)** | `student1@eventpilot.demo` | `Student@1234` |
+| **Student (Promoted from Waitlist)** | `student50@eventpilot.demo` | `Student@1234` |
+| **Student (Active Waitlist Offer)** | `student51@eventpilot.demo` | `Student@1234` |
+| **Volunteer** | `volunteer1@eventpilot.demo` | `Volunteer@1234` |
+| **Judge** | `judge1@eventpilot.demo` | `Judge@1234` |
 
-- **Flagship Individual Event:** `CodeVerse 2027` (capacity `50`: `49` confirmed, `1` active waitlist offer, `5` waiting, `1` cancelled, `1` promoted, `14` checked in, rubric + resolved tie-breaker leaderboard)
-- **Flagship Team Event:** `HackSprint 2027` (capacity `15` teams, size `2–4`, demo invite code: **`HACK2027`**)
-- **Demo Certificate Verification:** **`CERT-CV27-0001`** at `/verify`
+- **Flagship Individual Event:** `CodeVerse 2027` (`50` capacity, waitlist promotion, QR check-in, tie-breaker leaderboard)
+- **Flagship Team Event:** `HackSprint 2027` (`15` teams, size `2–4`, invite code: **`HACK2027`**)
+- **Certificate Verification Sample:** **`CERT-CV27-0001`** at `/verify`
 
 ---
 
-## Available Scripts
+## Scripts
 
 ```bash
 npm run dev          # Start backend (:5000) and frontend (:5173) concurrently
-npm run build        # Typecheck & compile both server and client
+npm run build        # Typecheck & compile server and client
 npm run typecheck    # Run TypeScript checks across both packages
-npm run test         # Run backend & frontend Vitest suites
-npm run test:server  # Run backend integration tests (requires TEST_MONGODB_URI or mongod)
-npm run test:client  # Run frontend React Testing Library tests
-npm run seed         # Seed demo data into configured MongoDB URI
+npm run test         # Run backend and frontend test suites
+npm run test:server  # Run backend integration tests
+npm run test:client  # Run frontend component tests
+npm run seed         # Seed sample data into MongoDB
 ```
 
 ---
 
-## Current Verification Status
+## Documentation
 
-- ✅ `server/` and `client/` TypeScript checks (`0` errors) and production builds (`0` errors, split chunks)
-- ✅ `client/` Vitest + React Testing Library tests passing (`4/4`)
-- ✅ `docs/openapi.yaml` validated (`OpenAPI 3.1.0`, `34` paths)
-- ⏳ `server/` integration tests, live seed, and full-stack browser walkthrough require a connected MongoDB Atlas URI (or local VC++ runtime for `mongodb-memory-server`)
+- [Project Overview](docs/PROJECT_OVERVIEW.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Database Schema & ERD](docs/DATABASE_SCHEMA.md)
+- [API Documentation](docs/API_DOCUMENTATION.md) & [OpenAPI 3.1 Spec](docs/openapi.yaml)
+- [User Stories & Use Cases](docs/USER_STORIES.md)
+- [Testing Guide](docs/TESTING.md)
+- [Deployment Guide (Vercel + Render + Atlas)](docs/DEPLOYMENT.md)
 
 ---
 
-## Documentation Index
+## Contributors
 
-- [Project Overview](docs/PROJECT_OVERVIEW.md)
-- [Architecture & Diagrams](docs/ARCHITECTURE.md)
-- [Database Schema & ERD](docs/DATABASE_SCHEMA.md)
-- [API Documentation](docs/API_DOCUMENTATION.md) & [OpenAPI 3.1 Spec](docs/openapi.yaml)
-- [User Stories & Use-Case Diagram](docs/USER_STORIES.md)
-- [Agile Backlog, DoD & Sprint Templates](docs/AGILE_BACKLOG.md)
-- [Testing Strategy & Verification](docs/TESTING.md)
-- [Deployment Guide (Vercel + Render + Atlas)](docs/DEPLOYMENT.md)
+- **Gopi Setty Lakshmi Dheeraj**
+- **Posina Susrusha**
+- **Manepalli Naga Varshitha**

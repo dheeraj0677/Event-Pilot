@@ -23,16 +23,11 @@ EventPilot provides a single, role-secured, production-style operations platform
 - Live Chart.js analytics backed by MongoDB aggregation pipelines and formula-safe RFC-4180 CSV exports.
 - In-app Notification Centre (with optional env-gated SMTP email dispatch) and verifiable printable digital certificates.
 
-## Academic Metadata
+## Built By
 
-- **University:** VIT-AP University
-- **Course:** CSE3001 – Agile Development Process
-- **Faculty:** Annapureddy V N Reddy
-- **Team:**
-  - Gopi Setty Lakshmi Dheeraj (`24BCE7156`)
-  - Posina Susrusha (`24BCE7249`)
-  - Manepalli Naga Varshitha (`24BCE7849`)
-- **Methodology:** Agile Scrum — 4 two-week sprints (8 weeks total)
+- **Gopi Setty Lakshmi Dheeraj**
+- **Posina Susrusha**
+- **Manepalli Naga Varshitha**
 
 ## Scope Boundaries (MVP)
 

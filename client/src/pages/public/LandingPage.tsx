@@ -60,7 +60,7 @@ export function LandingPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-medium text-burgundy-200 mb-6">
               <Sparkles className="h-3.5 w-3.5" />
-              VIT-AP University &bull; CSE3001 Agile Platform
+              VIT-AP University &bull; Campus Operations Platform
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.08]">
               Run every college event like a{' '}
