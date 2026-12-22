@@ -75,8 +75,8 @@ export function EventsPage() {
             onClick={() => { setTimeWindow(tw.key); setPage(1); }}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
               timeWindow === tw.key
-                ? 'bg-[#163A2F] text-white border-[#163A2F]'
-                : 'bg-white text-[#3D423E] border-[#DFDDD3] hover:border-[#163A2F]'
+                ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#0F172A]'
             }`}
           >
             {tw.label}
@@ -88,7 +88,7 @@ export function EventsPage() {
       <Card className="p-4 mb-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative">
-            <Search className="h-4 w-4 text-[#686B64] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -137,7 +137,7 @@ export function EventsPage() {
                     <div className={`h-36 p-5 flex flex-col justify-between text-white relative ${getBannerClass(cat?.colorToken)}`}>
                       {ev.posterEndpoint && <img src={ev.posterEndpoint} alt={ev.title} className="absolute inset-0 w-full h-full object-cover" />}
                       <div className="relative flex justify-between items-start gap-2">
-                        <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-[#163A2F]">
+                        <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-[#0F172A]">
                           {cat?.name || 'Event'}
                         </span>
                         {ev.isDemoData && <DemoBadge compact />}
@@ -148,21 +148,21 @@ export function EventsPage() {
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#163A2F] inline-flex items-center gap-1 truncate">
-                            <BadgeCheck className="h-3.5 w-3.5 text-[#1F5E48] shrink-0" />
+                          <span className="text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1 truncate">
+                            <BadgeCheck className="h-3.5 w-3.5 text-[#4F46E5] shrink-0" />
                             <span className="truncate">{clubObj?.name || 'Campus Event'}</span>
                           </span>
                           <Badge status={ev.status} />
                         </div>
-                        <p className="text-xs text-[#525651] line-clamp-2">{ev.description}</p>
-                        <div className="space-y-1 text-xs text-[#686B64]">
+                        <p className="text-xs text-[#475569] line-clamp-2">{ev.description}</p>
+                        <div className="space-y-1 text-xs text-[#64748B]">
                           <div className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> {formatDate(ev.eventDate)} &bull; {ev.startTime}</div>
                           <div className="flex items-center gap-1.5 truncate"><MapPin className="h-3.5 w-3.5 shrink-0" /> {ev.venue}</div>
                           <div className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> {ev.reservedSeats} / {ev.maxCapacity} {ev.capacityUnit === 'TEAM' ? 'teams' : 'seats'}</div>
                         </div>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#ECEAE3] overflow-hidden">
-                        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[#A87214]' : 'bg-[#163A2F]'}`} style={{ width: `${pct}%` }} />
+                      <div className="h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
+                        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[#D97706]' : 'bg-[#0F172A]'}`} style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   </Card>
@@ -174,7 +174,7 @@ export function EventsPage() {
           {totalPages > 1 && (
             <div className="mt-8 flex items-center justify-center gap-2">
               <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Previous</Button>
-              <span className="text-xs font-medium text-[#686B64] px-3 tabular-nums">Page {page} of {totalPages}</span>
+              <span className="text-xs font-medium text-[#64748B] px-3 tabular-nums">Page {page} of {totalPages}</span>
               <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>Next</Button>
             </div>
           )}

@@ -76,11 +76,11 @@ export function VerifyCertificatePage() {
               {result.isDemoData && <DemoBadge compact />}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-emerald-400/20">
-              <div><span className="text-[#5C6661] block">Recipient</span><strong className="text-[#14211C]">{result.participantName}</strong></div>
-              <div><span className="text-[#5C6661] block">Code</span><strong className="font-mono text-[#14211C]">{result.certificateCode}</strong></div>
-              <div><span className="text-[#5C6661] block">Event</span><strong className="text-[#14211C]">{result.eventTitle}</strong></div>
-              <div><span className="text-[#5C6661] block">Date &amp; Venue</span><strong className="text-[#14211C]">{formatDate(result.eventDate)} &bull; {result.venue}</strong></div>
-              {result.teamName && <div><span className="text-[#5C6661] block">Team</span><strong className="text-[#14211C]">{result.teamName}</strong></div>}
+              <div><span className="text-[#64748B] block">Recipient</span><strong className="text-[#0F172A]">{result.participantName}</strong></div>
+              <div><span className="text-[#64748B] block">Code</span><strong className="font-mono text-[#0F172A]">{result.certificateCode}</strong></div>
+              <div><span className="text-[#64748B] block">Event</span><strong className="text-[#0F172A]">{result.eventTitle}</strong></div>
+              <div><span className="text-[#64748B] block">Date &amp; Venue</span><strong className="text-[#0F172A]">{formatDate(result.eventDate)} &bull; {result.venue}</strong></div>
+              {result.teamName && <div><span className="text-[#64748B] block">Team</span><strong className="text-[#0F172A]">{result.teamName}</strong></div>}
             </div>
             <div className="text-[11px] text-emerald-300 flex items-center gap-1.5 pt-1">
               <Award className="h-3.5 w-3.5" /> Issued via EventPilot official published results record.

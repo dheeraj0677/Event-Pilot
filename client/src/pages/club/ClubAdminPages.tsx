@@ -56,7 +56,7 @@ export function ClubDashboard() {
 
       {data.eventWise.length > 0 && (
         <Card className="p-5">
-          <h3 className="font-display text-lg font-semibold text-[#163A2F] mb-3">Registrations vs. Capacity</h3>
+          <h3 className="font-display text-lg font-semibold text-[#0F172A] mb-3">Registrations vs. Capacity</h3>
           <CapacityBarChart
             labels={data.eventWise.slice(0, 6).map((e) => e.title.slice(0, 16))}
             values={data.eventWise.slice(0, 6).map((e) => e.confirmedSeats)}
@@ -66,9 +66,9 @@ export function ClubDashboard() {
       )}
 
       <Card className="overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#ECEAE3] flex justify-between items-center">
-          <h3 className="font-display text-lg font-semibold text-[#163A2F]">Your Club Events</h3>
-          <Link to="/club/events" className="text-xs font-semibold text-[#BF5333] hover:underline">Manage all</Link>
+        <div className="px-5 py-4 border-b border-[#F1F5F9] flex justify-between items-center">
+          <h3 className="font-display text-lg font-semibold text-[#0F172A]">Your Club Events</h3>
+          <Link to="/club/events" className="text-xs font-semibold text-[#F43F5E] hover:underline">Manage all</Link>
         </div>
         {data.eventWise.length === 0 ? (
           <div className="p-6">
@@ -81,7 +81,7 @@ export function ClubDashboard() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-[#FAF9F5] border-b border-[#ECEAE3] text-[11px] uppercase tracking-wider text-[#686B64]">
+              <thead className="bg-[#FAF9F5] border-b border-[#F1F5F9] text-[11px] uppercase tracking-wider text-[#64748B]">
                 <tr>
                   <th className="py-3 px-4 text-left">Event</th>
                   <th className="py-3 px-4 text-left">Status</th>
@@ -90,16 +90,16 @@ export function ClubDashboard() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEAE3]">
+              <tbody className="divide-y divide-[#F1F5F9]">
                 {data.eventWise.map((ev) => (
                   <tr key={ev._id} className="hover:bg-[#FAF9F5]">
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-[#163A2F]">{ev.title}</div>
-                      <div className="text-xs text-[#686B64]">{formatDate(ev.eventDate)}</div>
+                      <div className="font-semibold text-[#0F172A]">{ev.title}</div>
+                      <div className="text-xs text-[#64748B]">{formatDate(ev.eventDate)}</div>
                     </td>
                     <td className="py-3 px-4"><Badge status={ev.status} /></td>
-                    <td className="py-3 px-4 text-center text-xs tabular-nums text-[#525651]">{ev.formFieldsCount}</td>
-                    <td className="py-3 px-4 text-right text-xs font-semibold tabular-nums text-[#163A2F]">
+                    <td className="py-3 px-4 text-center text-xs tabular-nums text-[#475569]">{ev.formFieldsCount}</td>
+                    <td className="py-3 px-4 text-right text-xs font-semibold tabular-nums text-[#0F172A]">
                       {ev.confirmedSeats} / {ev.maxCapacity} ({ev.utilization}%)
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -193,18 +193,18 @@ export function ClubEventsListPage() {
                       <Badge status={ev.status} />
                       {ev.isDemoData && <DemoBadge compact />}
                     </div>
-                    <span className="text-[11px] text-[#686B64]">{cat?.name}</span>
+                    <span className="text-[11px] text-[#64748B]">{cat?.name}</span>
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-[#163A2F]">{ev.title}</h3>
-                  <p className="text-xs text-[#686B64]">
+                  <h3 className="font-display text-xl font-semibold text-[#0F172A]">{ev.title}</h3>
+                  <p className="text-xs text-[#64748B]">
                     {formatDate(ev.eventDate)} &bull; {ev.venue} &bull; {ev.confirmedSeats}/{ev.maxCapacity}{' '}
                     {ev.capacityUnit === 'TEAM' ? 'teams' : 'seats'}
                   </p>
-                  <p className="text-xs text-[#1F5E48] font-medium">
+                  <p className="text-xs text-[#4F46E5] font-medium">
                     Custom Form: {ev.registrationFormFields?.length || 0} field(s)
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#ECEAE3]">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#F1F5F9]">
                   <div className="flex flex-wrap gap-2">
                     <Link to={`/club/events/${ev._id}`}><Button size="sm">Form, Roster &amp; Export</Button></Link>
                     <Link to={`/club/events/${ev._id}/edit`}><Button size="sm" variant="outline">Edit</Button></Link>
@@ -213,7 +213,7 @@ export function ClubEventsListPage() {
                     </Button>
                   </div>
                   {ev.status === 'draft' && (
-                    <Button size="sm" variant="ghost" className="text-[#BF5333]" onClick={() => setDeleteTarget(ev)}>
+                    <Button size="sm" variant="ghost" className="text-[#F43F5E]" onClick={() => setDeleteTarget(ev)}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   )}
@@ -294,13 +294,13 @@ export function ClubProfilePage() {
     <div className="max-w-3xl space-y-6">
       <PageHeader title="Club Profile" subtitle="Keep your public club page fresh so students recognize and follow your events." />
       <Card className="p-6">
-        <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#ECEAE3]">
-          <div className="h-14 w-14 rounded-xl bg-[#163A2F] text-white flex items-center justify-center font-display text-2xl font-bold overflow-hidden">
+        <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#F1F5F9]">
+          <div className="h-14 w-14 rounded-xl bg-[#0F172A] text-white flex items-center justify-center font-display text-2xl font-bold overflow-hidden">
             {club?.logoEndpoint ? <img src={club.logoEndpoint} alt={club.name} className="w-full h-full object-cover" /> : club?.name?.charAt(0)}
           </div>
           <div>
-            <div className="font-display text-xl font-semibold text-[#163A2F]">{club?.name}</div>
-            <div className="text-xs text-[#686B64]">{club?.officialEmail} &bull; {club?.followersCount} follower(s)</div>
+            <div className="font-display text-xl font-semibold text-[#0F172A]">{club?.name}</div>
+            <div className="text-xs text-[#64748B]">{club?.officialEmail} &bull; {club?.followersCount} follower(s)</div>
           </div>
         </div>
         <form onSubmit={save} className="space-y-4">
@@ -312,7 +312,7 @@ export function ClubProfilePage() {
             <FormField label="Website URL"><input value={form.websiteUrl} onChange={(e) => setForm({ ...form, websiteUrl: e.target.value })} placeholder="https://..." className={inputCls} /></FormField>
           </div>
           <FormField label="Upload Club Logo (PNG/JPEG/WebP, max 2 MB)">
-            <label className="flex items-center gap-2 px-3.5 py-2 border border-dashed border-[#D4D1C6] rounded-lg cursor-pointer hover:bg-[#FAF9F5] text-xs text-[#525651]">
+            <label className="flex items-center gap-2 px-3.5 py-2 border border-dashed border-[#CBD5E1] rounded-lg cursor-pointer hover:bg-[#FAF9F5] text-xs text-[#475569]">
               <Upload className="h-4 w-4" />
               <span>{logoFile ? logoFile.name : 'Choose logo image...'}</span>
               <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => setLogoFile(e.target.files?.[0] || null)} />

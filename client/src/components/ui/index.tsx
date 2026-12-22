@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, Inbox, X } from 'lucide-react';
 import { cn, humanizeStatus } from '../../lib/format';
 
-// Button — calm, crisp editorial styling
+// Button — vibrant, crisp, high-craft SaaS styling
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
   size?: 'sm' | 'md' | 'lg';
@@ -19,24 +19,29 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variants: Record<string, string> = {
-    primary: 'bg-[#163A2F] text-[#FFFFFF] hover:bg-[#102B22] shadow-sm',
-    secondary: 'bg-[#BF5333] text-[#FFFFFF] hover:bg-[#A34327] shadow-sm',
-    outline: 'bg-[#FFFFFF] text-[#1F2421] border border-[#D4D1C6] hover:border-[#163A2F] hover:bg-[#F3F7F4]',
-    ghost: 'bg-transparent text-[#525651] hover:bg-[#ECEAE3] hover:text-[#1F2421]',
-    danger: 'bg-[#FDF3F0] text-[#9B2C1B] border border-[#F1C1B1] hover:bg-[#BF5333] hover:text-white',
-    success: 'bg-[#1F5E48] text-white hover:bg-[#164535]',
+    primary:
+      'bg-gradient-to-r from-[#4F46E5] to-[#6366F1] text-white hover:from-[#4338CA] hover:to-[#4F46E5] shadow-md shadow-indigo-500/20 hover:shadow-lg hover:shadow-indigo-500/30',
+    secondary:
+      'bg-gradient-to-r from-[#F43F5E] to-[#FB7185] text-white hover:from-[#E11D48] hover:to-[#F43F5E] shadow-md shadow-rose-500/20',
+    outline:
+      'bg-white text-[#0F172A] border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-700',
+    ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]',
+    danger:
+      'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-600 hover:text-white hover:border-rose-600',
+    success:
+      'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm shadow-emerald-600/20',
   };
   const sizes: Record<string, string> = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5',
-    md: 'px-4 py-2 text-sm gap-2',
-    lg: 'px-5 py-2.5 text-sm gap-2 font-semibold',
+    sm: 'px-3.5 py-1.5 text-xs gap-1.5',
+    md: 'px-4 py-2.5 text-sm gap-2',
+    lg: 'px-6 py-3 text-sm gap-2 font-semibold',
   };
   return (
     <button
       {...props}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap',
+        'inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap',
         variants[variant],
         sizes[size],
         className
@@ -52,7 +57,7 @@ export function Button({
 
 // Card
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn('editorial-card rounded-xl text-[#1F2421]', className)}>{children}</div>;
+  return <div className={cn('editorial-card rounded-2xl text-[#0F172A]', className)}>{children}</div>;
 }
 
 // Stat Card
@@ -70,20 +75,20 @@ export function StatCard({
   accent?: 'navy' | 'burgundy' | 'teal' | 'amber';
 }) {
   const accentClasses: Record<string, string> = {
-    navy: 'bg-[#E8EFEA] text-[#163A2F]',
-    burgundy: 'bg-[#FDF3F0] text-[#BF5333]',
-    teal: 'bg-[#E8EFEA] text-[#1F5E48]',
-    amber: 'bg-[#FBF6EB] text-[#A87214]',
+    navy: 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100',
+    burgundy: 'bg-rose-50 text-rose-600 ring-1 ring-rose-100',
+    teal: 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100',
+    amber: 'bg-amber-50 text-amber-600 ring-1 ring-amber-100',
   };
   return (
-    <Card className="p-5 flex flex-col justify-between gap-3">
+    <Card className="p-5 flex flex-col justify-between gap-3 hover:border-indigo-200 transition-colors">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#686B64]">{label}</span>
-        {icon && <div className={cn('p-2 rounded-lg', accentClasses[accent])}>{icon}</div>}
+        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{label}</span>
+        {icon && <div className={cn('p-2.5 rounded-xl', accentClasses[accent])}>{icon}</div>}
       </div>
       <div>
-        <div className="text-3xl font-display font-semibold text-[#163A2F] tabular-nums">{value}</div>
-        {hint && <p className="mt-1 text-xs text-[#686B64]">{hint}</p>}
+        <div className="text-3xl font-display font-bold text-[#0F172A] tabular-nums">{value}</div>
+        {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
       </div>
     </Card>
   );
@@ -91,33 +96,33 @@ export function StatCard({
 
 // Badge
 const STATUS_STYLES: Record<string, string> = {
-  draft: 'bg-[#ECEAE3] text-[#525651] border-[#D4D1C6]',
-  published: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  registration_open: 'bg-[#163A2F] text-white border-[#163A2F]',
-  full: 'bg-[#FBF6EB] text-[#85580D] border-[#E8D09E]',
-  completed: 'bg-[#ECEAE3] text-[#3D423E] border-[#CFCBC0]',
-  cancelled: 'bg-[#FDF3F0] text-[#9B2C1B] border-[#F1C1B1]',
-  pending: 'bg-[#ECEAE3] text-[#525651] border-[#D4D1C6]',
-  confirmed: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  waitlisted: 'bg-[#FBF6EB] text-[#85580D] border-[#E8D09E]',
-  waiting: 'bg-[#FBF6EB] text-[#85580D] border-[#E8D09E]',
-  offered: 'bg-[#FDF3F0] text-[#A34327] border-[#F1C1B1]',
-  accepted: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  declined: 'bg-[#ECEAE3] text-[#686B64] border-[#D4D1C6]',
-  expired: 'bg-[#FDF3F0] text-[#9B2C1B] border-[#F1C1B1]',
-  bypassed: 'bg-[#ECEAE3] text-[#686B64] border-[#D4D1C6]',
-  attended: 'bg-[#163A2F] text-white border-[#163A2F]',
-  absent: 'bg-[#FDF3F0] text-[#9B2C1B] border-[#F1C1B1]',
-  present: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  revoked: 'bg-[#FDF3F0] text-[#9B2C1B] border-[#F1C1B1]',
-  corrected: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  active: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  suspended: 'bg-[#FDF3F0] text-[#9B2C1B] border-[#F1C1B1]',
-  deactivated: 'bg-[#ECEAE3] text-[#686B64] border-[#D4D1C6]',
-  assigned: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  in_progress: 'bg-[#FBF6EB] text-[#85580D] border-[#E8D09E]',
-  submitted: 'bg-[#E8EFEA] text-[#163A2F] border-[#BDD0C4]',
-  reopened: 'bg-[#FBF6EB] text-[#85580D] border-[#E8D09E]',
+  draft: 'bg-slate-100 text-slate-600 border-slate-200',
+  published: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  registration_open: 'bg-emerald-500 text-white border-emerald-500 shadow-sm shadow-emerald-500/20',
+  full: 'bg-amber-50 text-amber-800 border-amber-200',
+  completed: 'bg-slate-100 text-slate-700 border-slate-200',
+  cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
+  pending: 'bg-slate-100 text-slate-600 border-slate-200',
+  confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  waitlisted: 'bg-amber-50 text-amber-800 border-amber-200',
+  waiting: 'bg-amber-50 text-amber-800 border-amber-200',
+  offered: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  accepted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  declined: 'bg-slate-100 text-slate-500 border-slate-200',
+  expired: 'bg-rose-50 text-rose-700 border-rose-200',
+  bypassed: 'bg-slate-100 text-slate-500 border-slate-200',
+  attended: 'bg-indigo-600 text-white border-indigo-600',
+  absent: 'bg-rose-50 text-rose-700 border-rose-200',
+  present: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  revoked: 'bg-rose-50 text-rose-700 border-rose-200',
+  corrected: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  suspended: 'bg-rose-50 text-rose-700 border-rose-200',
+  deactivated: 'bg-slate-100 text-slate-500 border-slate-200',
+  assigned: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  in_progress: 'bg-amber-50 text-amber-800 border-amber-200',
+  submitted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  reopened: 'bg-amber-50 text-amber-800 border-amber-200',
 };
 
 export function Badge({
@@ -129,11 +134,11 @@ export function Badge({
   status?: string;
   className?: string;
 }) {
-  const tone = (status && STATUS_STYLES[status]) || 'bg-[#ECEAE3] text-[#3D423E] border-[#D4D1C6]';
+  const tone = (status && STATUS_STYLES[status]) || 'bg-slate-100 text-slate-700 border-slate-200';
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap',
+        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap',
         tone,
         className
       )}
@@ -159,19 +164,19 @@ export function FormField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-semibold text-[#2E3330]">
+      <label className="block text-xs font-semibold text-slate-700">
         {label}
-        {required && <span className="text-[#BF5333] ml-0.5">*</span>}
+        {required && <span className="text-rose-500 ml-0.5">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-[11px] text-[#686B64]">{hint}</p>}
-      {error && <p className="text-[11px] font-medium text-[#BF5333]">{error}</p>}
+      {hint && !error && <p className="text-[11px] text-slate-500">{hint}</p>}
+      {error && <p className="text-[11px] font-medium text-rose-600">{error}</p>}
     </div>
   );
 }
 
 export const inputCls =
-  'w-full rounded-lg border border-[#D4D1C6] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#1F2421] placeholder:text-[#989A92] focus:border-[#163A2F] focus:ring-2 focus:ring-[#163A2F]/15 transition outline-none';
+  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition outline-none';
 
 // Modal
 export function Modal({
@@ -192,7 +197,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102B22]/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -200,22 +205,22 @@ export function Modal({
     >
       <div
         className={cn(
-          'w-full bg-white rounded-2xl overflow-hidden max-h-[90vh] flex flex-col border border-[#DFDDD3] shadow-2xl',
+          'w-full bg-white rounded-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl',
           maxWidth
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-[#ECEAE3] flex items-start justify-between gap-4 bg-[#FAF9F5]">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-4 bg-slate-50/70">
           <div>
-            <h2 id="modal-title" className="text-lg font-display font-semibold text-[#163A2F]">
+            <h2 id="modal-title" className="text-lg font-display font-bold text-[#0F172A]">
               {title}
             </h2>
-            {description && <p className="text-xs text-[#686B64] mt-0.5">{description}</p>}
+            {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-[#686B64] hover:bg-[#ECEAE3] hover:text-[#1F2421]"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -228,7 +233,7 @@ export function Modal({
 
 // Skeleton
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse bg-[#E8E5DC] rounded-xl', className)} />;
+  return <div className={cn('animate-pulse bg-slate-200/80 rounded-xl', className)} />;
 }
 
 export function PageSkeleton() {
@@ -261,12 +266,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="text-center py-12 px-6 border border-dashed border-[#D4D1C6] rounded-2xl bg-white">
-      <div className="mx-auto w-11 h-11 rounded-full bg-[#E8EFEA] text-[#163A2F] flex items-center justify-center mb-3">
+    <div className="text-center py-14 px-6 border border-dashed border-slate-300 rounded-2xl bg-white">
+      <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
         {icon || <Inbox className="h-5 w-5" />}
       </div>
-      <h3 className="text-sm font-semibold text-[#163A2F]">{title}</h3>
-      <p className="mt-1 text-xs text-[#686B64] max-w-sm mx-auto">{description}</p>
+      <h3 className="text-sm font-bold text-[#0F172A]">{title}</h3>
+      <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -281,12 +286,12 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-[#F1C1B1] bg-[#FDF3F0] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3">
-        <AlertCircle className="h-5 w-5 text-[#BF5333] mt-0.5 shrink-0" />
+        <AlertCircle className="h-5 w-5 text-rose-600 mt-0.5 shrink-0" />
         <div>
-          <h3 className="text-sm font-semibold text-[#84341E]">Unable to load data</h3>
-          <p className="text-xs text-[#A34327] mt-0.5">{message}</p>
+          <h3 className="text-sm font-bold text-rose-900">Unable to load data</h3>
+          <p className="text-xs text-rose-700 mt-0.5">{message}</p>
         </div>
       </div>
       {onRetry && (
@@ -311,15 +316,15 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#DFDDD3]">
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-5 border-b border-slate-200/80">
       <div>
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-3xl font-display font-semibold text-[#163A2F] tracking-tight leading-tight">
+          <h1 className="text-3xl font-display font-bold text-[#0F172A] tracking-tight leading-tight">
             {title}
           </h1>
           {badge}
         </div>
-        {subtitle && <p className="text-sm text-[#686B64] mt-1">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2.5 flex-wrap">{actions}</div>}
     </div>

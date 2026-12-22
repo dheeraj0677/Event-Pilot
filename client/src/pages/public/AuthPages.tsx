@@ -50,25 +50,25 @@ export function LoginPage() {
       <div className="w-full max-w-md space-y-5">
         <div className="text-center flex flex-col items-center">
           <BrandMark />
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#E8EFEA] text-[#163A2F] px-3 py-1 text-xs font-medium">
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] text-[#0F172A] px-3 py-1 text-xs font-medium">
             <GraduationCap className="h-3.5 w-3.5" /> Student Login
           </div>
-          <h1 className="mt-3 text-3xl font-display font-semibold text-[#163A2F]">Sign in to EventPilot</h1>
-          <p className="text-sm text-[#686B64] mt-1">Browse campus events, save favorites, and register easily.</p>
+          <h1 className="mt-3 text-3xl font-display font-semibold text-[#0F172A]">Sign in to EventPilot</h1>
+          <p className="text-sm text-[#64748B] mt-1">Browse campus events, save favorites, and register easily.</p>
         </div>
 
         <Card className="p-6 space-y-4">
           <GoogleSignInButton portal="student" label="Continue with Google" onSuccessPath={from} />
 
           <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-[#ECEAE3]" />
-            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#686B64]">or with email</span>
-            <div className="flex-grow border-t border-[#ECEAE3]" />
+            <div className="flex-grow border-t border-[#F1F5F9]" />
+            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">or with email</span>
+            <div className="flex-grow border-t border-[#F1F5F9]" />
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             {error && (
-              <div className="rounded-lg bg-[#FDF3F0] border border-[#F1C1B1] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
+              <div className="rounded-lg bg-[#FFF1F2] border border-[#FECDD3] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
                 {error}
               </div>
             )}
@@ -99,11 +99,11 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="pt-2 flex items-center justify-between text-xs text-[#686B64]">
-            <Link to="/register" className="font-semibold text-[#163A2F] hover:underline">
+          <div className="pt-2 flex items-center justify-between text-xs text-[#64748B]">
+            <Link to="/register" className="font-semibold text-[#0F172A] hover:underline">
               Create student account
             </Link>
-            <Link to="/login/club" className="font-semibold text-[#BF5333] hover:underline">
+            <Link to="/login/club" className="font-semibold text-[#F43F5E] hover:underline">
               Club Admin Login &rarr;
             </Link>
           </div>
@@ -111,7 +111,7 @@ export function LoginPage() {
 
         <Card className="p-4 bg-[#FAF9F5]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#686B64]">Quick-Fill Student Demo</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Quick-Fill Student Demo</span>
             <DemoBadge compact />
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -120,7 +120,7 @@ export function LoginPage() {
                 key={acc.email}
                 type="button"
                 onClick={() => { setEmail(acc.email); setPassword(acc.pass); setError(''); }}
-                className="px-2.5 py-1 text-[11px] font-medium rounded-full border border-[#D4D1C6] bg-white text-[#1F2421] hover:border-[#163A2F] transition"
+                className="px-2.5 py-1 text-[11px] font-medium rounded-full border border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0F172A] transition"
               >
                 {acc.label}
               </button>
@@ -164,11 +164,11 @@ export function ClubLoginPage() {
       <div className="w-full max-w-md space-y-5">
         <div className="text-center flex flex-col items-center">
           <BrandMark />
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#FDF3F0] border border-[#F1C1B1] text-[#BF5333] px-3 py-1 text-xs font-medium">
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] border border-[#FECDD3] text-[#F43F5E] px-3 py-1 text-xs font-medium">
             <Building2 className="h-3.5 w-3.5" /> Authorized Club Portal
           </div>
-          <h1 className="mt-3 text-3xl font-display font-semibold text-[#163A2F]">Club Admin Login</h1>
-          <p className="text-sm text-[#686B64] mt-1">
+          <h1 className="mt-3 text-3xl font-display font-semibold text-[#0F172A]">Club Admin Login</h1>
+          <p className="text-sm text-[#64748B] mt-1">
             Use your approved <strong>official club email ID</strong> via Google or credentials.
           </p>
         </div>
@@ -177,14 +177,14 @@ export function ClubLoginPage() {
           <GoogleSignInButton portal="club" label="Sign in with Official Club Google" />
 
           <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-[#ECEAE3]" />
-            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#686B64]">or club credentials</span>
-            <div className="flex-grow border-t border-[#ECEAE3]" />
+            <div className="flex-grow border-t border-[#F1F5F9]" />
+            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">or club credentials</span>
+            <div className="flex-grow border-t border-[#F1F5F9]" />
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             {error && (
-              <div className="rounded-lg bg-[#FDF3F0] border border-[#F1C1B1] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
+              <div className="rounded-lg bg-[#FFF1F2] border border-[#FECDD3] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
                 {error}
               </div>
             )}
@@ -215,15 +215,15 @@ export function ClubLoginPage() {
             </Button>
           </form>
 
-          <p className="text-[11px] text-[#686B64] text-center pt-1">
+          <p className="text-[11px] text-[#64748B] text-center pt-1">
             Only approved official club emails can access this portal. Student?{' '}
-            <Link to="/login" className="font-semibold text-[#163A2F] hover:underline">Student Login</Link>
+            <Link to="/login" className="font-semibold text-[#0F172A] hover:underline">Student Login</Link>
           </p>
         </Card>
 
         <Card className="p-4 bg-[#FAF9F5]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#686B64]">Quick-Fill Club Demo</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Quick-Fill Club Demo</span>
             <DemoBadge compact />
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -232,7 +232,7 @@ export function ClubLoginPage() {
                 key={acc.email}
                 type="button"
                 onClick={() => { setEmail(acc.email); setPassword(acc.pass); setError(''); }}
-                className="px-2.5 py-1 text-[11px] font-medium rounded-full border border-[#D4D1C6] bg-white text-[#1F2421] hover:border-[#163A2F] transition"
+                className="px-2.5 py-1 text-[11px] font-medium rounded-full border border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0F172A] transition"
               >
                 {acc.label}
               </button>
@@ -278,22 +278,22 @@ export function RegisterPage() {
       <div className="w-full max-w-lg space-y-5">
         <div className="text-center flex flex-col items-center">
           <BrandMark />
-          <h1 className="mt-4 text-3xl font-display font-semibold text-[#163A2F]">Create Student Account</h1>
-          <p className="text-sm text-[#686B64] mt-1">Follow campus clubs, save events, and register with one profile.</p>
+          <h1 className="mt-4 text-3xl font-display font-semibold text-[#0F172A]">Create Student Account</h1>
+          <p className="text-sm text-[#64748B] mt-1">Follow campus clubs, save events, and register with one profile.</p>
         </div>
 
         <Card className="p-6 space-y-4">
           <GoogleSignInButton portal="student" label="Sign up with Google" />
 
           <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-[#ECEAE3]" />
-            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#686B64]">or fill details</span>
-            <div className="flex-grow border-t border-[#ECEAE3]" />
+            <div className="flex-grow border-t border-[#F1F5F9]" />
+            <span className="shrink mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">or fill details</span>
+            <div className="flex-grow border-t border-[#F1F5F9]" />
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             {error && (
-              <div className="rounded-lg bg-[#FDF3F0] border border-[#F1C1B1] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
+              <div className="rounded-lg bg-[#FFF1F2] border border-[#FECDD3] px-3.5 py-2.5 text-xs font-medium text-[#9B2C1B]">
                 {error}
               </div>
             )}
@@ -330,9 +330,9 @@ export function RegisterPage() {
               Create Account
             </Button>
           </form>
-          <p className="text-center text-xs text-[#686B64]">
+          <p className="text-center text-xs text-[#64748B]">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-[#163A2F] hover:underline">Sign in</Link>
+            <Link to="/login" className="font-semibold text-[#0F172A] hover:underline">Sign in</Link>
           </p>
         </Card>
       </div>

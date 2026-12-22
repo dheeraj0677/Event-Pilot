@@ -89,27 +89,27 @@ export function DashboardLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#163A2F] text-[#DCE6E0]">
+    <div className="flex flex-col h-full bg-[#0B1020] text-slate-300 border-r border-white/10">
       <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
         <Link to="/" onClick={() => setSidebarOpen(false)}>
           <BrandMark light />
         </Link>
         <button
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1 rounded text-[#BDD0C4] hover:bg-white/10"
+          className="lg:hidden p-1 rounded text-slate-400 hover:bg-white/10"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="px-4 py-3 border-b border-white/10">
-        <div className="rounded-lg bg-white/10 px-3 py-2.5">
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-[#F1C1B1]">
+      <div className="px-4 py-3.5 border-b border-white/10">
+        <div className="rounded-xl bg-gradient-to-br from-indigo-500/15 to-violet-500/10 border border-indigo-400/20 px-3.5 py-2.5">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-[#A5B4FC]">
             {user?.role === 'club_admin' ? 'Club Admin' : humanizeStatus(user?.role || '')} Portal
           </div>
           <div className="text-sm font-semibold text-white truncate mt-0.5">{user?.name}</div>
-          <div className="text-xs text-[#BDD0C4] truncate">{user?.email}</div>
+          <div className="text-xs text-slate-400 truncate">{user?.email}</div>
         </div>
       </div>
 
@@ -122,10 +122,10 @@ export function DashboardLayout() {
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               cn(
-                'flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all',
                 isActive
-                  ? 'bg-[#F7F5F0] text-[#163A2F] font-semibold shadow-sm'
-                  : 'text-[#DCE6E0] hover:bg-white/10 hover:text-white'
+                  ? 'bg-gradient-to-r from-[#4F46E5] to-[#6366F1] text-white font-semibold shadow-md shadow-indigo-500/25'
+                  : 'text-slate-300 hover:bg-white/[0.07] hover:text-white'
               )
             }
           >
@@ -134,7 +134,7 @@ export function DashboardLayout() {
               {item.label}
             </span>
             {item.to === '/notifications' && unreadCount > 0 && (
-              <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#BF5333] text-white tabular-nums">
+              <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white tabular-nums">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
@@ -145,14 +145,14 @@ export function DashboardLayout() {
       <div className="p-3 border-t border-white/10 space-y-1">
         <Link
           to="/events"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#BDD0C4] hover:bg-white/10 hover:text-white"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-white/[0.07] hover:text-white transition"
         >
           <Calendar className="h-4 w-4" />
           Campus Event Board
         </Link>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#F9E1D9] hover:bg-white/10 transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/15 hover:text-rose-200 transition-colors"
         >
           <LogOut className="h-4 w-4" />
           Sign Out
@@ -162,49 +162,49 @@ export function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F7F5F0]">
+    <div className="min-h-screen flex bg-[#F6F7FB]">
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-[#0A1D17]/50 backdrop-blur-[1px]" onClick={() => setSidebarOpen(false)} />
+          <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
           <div className="relative w-64 max-w-[85vw] h-full z-10">{sidebarContent}</div>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="no-print sticky top-0 z-30 h-16 bg-[#FFFFFF]/90 backdrop-blur border-b border-[#DFDDD3] px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="no-print sticky top-0 z-30 h-16 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-[#3D423E] hover:bg-[#ECEAE3]"
+              className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-xs font-medium text-[#686B64]">
-              VIT-AP Campus Bulletin &bull; EventPilot
+            <span className="text-xs font-semibold text-slate-500">
+              VIT-AP Campus &bull; <span className="text-indigo-600">EventPilot</span>
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               to="/notifications"
-              className="relative p-2 rounded-lg text-[#525651] hover:bg-[#ECEAE3]"
+              className="relative p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#BF5333]" />
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
               )}
             </Link>
             <Link
               to="/profile"
-              className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-[#F3F7F4] border border-[#D2DFD6] hover:border-[#163A2F] transition text-xs font-medium text-[#163A2F]"
+              className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-indigo-50/70 border border-indigo-100 hover:border-indigo-300 transition text-xs font-semibold text-[#0F172A]"
             >
-              <span className="h-6 w-6 rounded-full bg-[#163A2F] text-white flex items-center justify-center text-[11px] font-bold">
+              <span className="h-6 w-6 rounded-full bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white flex items-center justify-center text-[11px] font-bold">
                 {(user?.name || 'U').charAt(0).toUpperCase()}
               </span>
               <span className="hidden sm:inline max-w-[140px] truncate">{user?.name}</span>

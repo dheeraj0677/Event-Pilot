@@ -85,7 +85,7 @@ export function AdminClubsPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-[#FAF9F5] border-b border-[#ECEAE3] text-[11px] uppercase tracking-wider text-[#686B64]">
+            <thead className="bg-[#FAF9F5] border-b border-[#F1F5F9] text-[11px] uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="py-3 px-4 text-left">Club</th>
                 <th className="py-3 px-4 text-left">Official Email</th>
@@ -95,17 +95,17 @@ export function AdminClubsPage() {
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ECEAE3]">
+            <tbody className="divide-y divide-[#F1F5F9]">
               {clubs.map((c) => (
                 <tr key={c._id} className="hover:bg-[#FAF9F5]">
-                  <td className="py-3 px-4 font-semibold text-[#163A2F]">
+                  <td className="py-3 px-4 font-semibold text-[#0F172A]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Building2 className="h-4 w-4 text-[#1F5E48]" />
+                      <Building2 className="h-4 w-4 text-[#4F46E5]" />
                       {c.name}
-                      {c.verified && <BadgeCheck className="h-4 w-4 text-[#1F5E48]" />}
+                      {c.verified && <BadgeCheck className="h-4 w-4 text-[#4F46E5]" />}
                     </span>
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-[#525651]">{c.officialEmail}</td>
+                  <td className="py-3 px-4 font-mono text-xs text-[#475569]">{c.officialEmail}</td>
                   <td className="py-3 px-4 text-center text-xs tabular-nums">{c.eventsCount || 0}</td>
                   <td className="py-3 px-4 text-center text-xs tabular-nums">{c.followersCount}</td>
                   <td className="py-3 px-4"><Badge status={c.status} /></td>

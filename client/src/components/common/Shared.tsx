@@ -1,30 +1,27 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { Sparkles } from 'lucide-react';
 import { getDashboardPathForRole, useAuth } from '../../context/AuthContext';
 import { UserRole } from '../../types';
 import { Button, Modal, PageSkeleton } from '../ui';
 
 export function BrandMark({ light = false }: { light?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 select-none">
-      <div
-        className={`h-8 w-8 rounded-lg flex items-center justify-center font-display font-bold text-sm leading-none ${
-          light ? 'bg-[#E8EFEA] text-[#163A2F]' : 'bg-[#163A2F] text-[#F7F5F0]'
-        }`}
-      >
-        E
+    <div className="flex items-center gap-2.5 select-none group">
+      <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#F43F5E] text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+        <Sparkles className="h-4.5 w-4.5 h-[18px] w-[18px]" strokeWidth={2.4} />
       </div>
       <div className="leading-none">
         <div
-          className={`font-display font-semibold text-[17px] tracking-tight ${
-            light ? 'text-white' : 'text-[#163A2F]'
+          className={`font-display font-bold text-[19px] tracking-tight ${
+            light ? 'text-white' : 'text-[#0F172A]'
           }`}
         >
-          EventPilot
+          Event<span className={light ? 'text-[#A5B4FC]' : 'text-[#4F46E5]'}>Pilot</span>
         </div>
         <div
-          className={`text-[10px] font-medium tracking-wider uppercase mt-0.5 ${
-            light ? 'text-[#BDD0C4]' : 'text-[#686B64]'
+          className={`text-[10px] font-semibold tracking-[0.14em] uppercase mt-0.5 ${
+            light ? 'text-slate-400' : 'text-slate-500'
           }`}
         >
           VIT-AP Campus
@@ -38,7 +35,7 @@ export function DemoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
       title="Sample demonstration data"
-      className="inline-flex items-center rounded-full bg-[#FBF6EB] text-[#85580D] border border-[#E8D09E] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide whitespace-nowrap"
+      className="inline-flex items-center rounded-full bg-amber-100/95 text-amber-900 border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap"
     >
       {compact ? 'Sample' : 'Sample Data'}
     </span>
@@ -95,7 +92,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-[#3D423E] mb-6">{message}</p>
+      <p className="text-sm text-slate-600 mb-6">{message}</p>
       <div className="flex justify-end gap-2">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           Cancel

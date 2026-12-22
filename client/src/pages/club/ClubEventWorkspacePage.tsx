@@ -232,7 +232,7 @@ export function ClubEventWorkspacePage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/club/events" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#686B64] hover:text-[#163A2F]">
+      <Link to="/club/events" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A]">
         <ArrowLeft className="h-3.5 w-3.5" /> Back to My Club Events
       </Link>
 
@@ -261,15 +261,15 @@ export function ClubEventWorkspacePage() {
       />
 
       {/* Tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-[#DFDDD3]">
+      <div className="flex gap-1 overflow-x-auto border-b border-[#E2E8F0]">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`px-4 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition ${
               tab === t
-                ? 'border-[#163A2F] text-[#163A2F]'
-                : 'border-transparent text-[#686B64] hover:text-[#163A2F]'
+                ? 'border-[#0F172A] text-[#0F172A]'
+                : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
             }`}
           >
             {t}
@@ -288,7 +288,7 @@ export function ClubEventWorkspacePage() {
           </div>
 
           <Card className="p-6 space-y-4">
-            <h3 className="font-display text-lg font-semibold text-[#163A2F]">Event Controls</h3>
+            <h3 className="font-display text-lg font-semibold text-[#0F172A]">Event Controls</h3>
             <div className="flex flex-wrap gap-2.5">
               {event.status === 'draft' && (
                 <>
@@ -310,8 +310,8 @@ export function ClubEventWorkspacePage() {
 
           <Card className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FAF9F5]">
             <div>
-              <h3 className="font-display text-lg font-semibold text-[#163A2F]">Export Registrations</h3>
-              <p className="text-xs text-[#686B64]">Download customized student responses as Excel (`.xlsx`), CSV (`.csv`), or branded PDF (`.pdf`).</p>
+              <h3 className="font-display text-lg font-semibold text-[#0F172A]">Export Registrations</h3>
+              <p className="text-xs text-[#64748B]">Download customized student responses as Excel (`.xlsx`), CSV (`.csv`), or branded PDF (`.pdf`).</p>
             </div>
             <Button onClick={() => setExportOpen(true)}>
               <FileSpreadsheet className="h-4 w-4" /> Choose Format &amp; Columns
@@ -326,8 +326,8 @@ export function ClubEventWorkspacePage() {
           <div className="lg:col-span-7 space-y-4">
             <Card className="p-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-display text-lg font-semibold text-[#163A2F]">Form Builder</h3>
-                <p className="text-xs text-[#686B64]">Students answer these exact fields when registering.</p>
+                <h3 className="font-display text-lg font-semibold text-[#0F172A]">Form Builder</h3>
+                <p className="text-xs text-[#64748B]">Students answer these exact fields when registering.</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => setFields(FORM_PRESETS.basic)}>Basic Preset</Button>
@@ -347,11 +347,11 @@ export function ClubEventWorkspacePage() {
                 {fields.map((f, idx) => (
                   <Card key={f.id} className="p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#686B64]">FIELD {idx + 1}</span>
+                      <span className="font-mono text-[11px] font-semibold text-[#64748B]">FIELD {idx + 1}</span>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => moveField(idx, -1)} className="p-1 text-[#686B64] hover:text-[#163A2F]" aria-label="Move up"><ArrowUp className="h-3.5 w-3.5" /></button>
-                        <button onClick={() => moveField(idx, 1)} className="p-1 text-[#686B64] hover:text-[#163A2F]" aria-label="Move down"><ArrowDown className="h-3.5 w-3.5" /></button>
-                        <button onClick={() => setFields(fields.filter((_, i) => i !== idx))} className="p-1 text-[#BF5333] hover:bg-[#FDF3F0] rounded" aria-label="Delete field"><Trash2 className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => moveField(idx, -1)} className="p-1 text-[#64748B] hover:text-[#0F172A]" aria-label="Move up"><ArrowUp className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => moveField(idx, 1)} className="p-1 text-[#64748B] hover:text-[#0F172A]" aria-label="Move down"><ArrowDown className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => setFields(fields.filter((_, i) => i !== idx))} className="p-1 text-[#F43F5E] hover:bg-[#FFF1F2] rounded" aria-label="Delete field"><Trash2 className="h-3.5 w-3.5" /></button>
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -397,7 +397,7 @@ export function ClubEventWorkspacePage() {
                       </FormField>
                     )}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <label className="inline-flex items-center gap-2 text-xs font-medium text-[#3D423E] cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-xs font-medium text-[#334155] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={f.required}
@@ -434,11 +434,11 @@ export function ClubEventWorkspacePage() {
           {/* Live Preview */}
           <div className="lg:col-span-5">
             <Card className="p-6 sticky top-24 space-y-4 bg-[#FAF9F5]">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#BF5333]">Live Student Preview</div>
-              <h4 className="font-display text-xl font-semibold text-[#163A2F]">{event.title}</h4>
-              <div className="space-y-3 pt-2 border-t border-[#DFDDD3]">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F43F5E]">Live Student Preview</div>
+              <h4 className="font-display text-xl font-semibold text-[#0F172A]">{event.title}</h4>
+              <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
                 {fields.length === 0 ? (
-                  <p className="text-xs text-[#686B64]">No extra questions — students can register in one click using their profile.</p>
+                  <p className="text-xs text-[#64748B]">No extra questions — students can register in one click using their profile.</p>
                 ) : (
                   fields.map((f) => (
                     <FormField key={f.id} label={f.label} required={f.required}>
@@ -450,15 +450,15 @@ export function ClubEventWorkspacePage() {
                           {f.options.map((o) => <option key={o}>{o}</option>)}
                         </select>
                       ) : f.type === 'radio' ? (
-                        <div className="space-y-1 text-xs text-[#525651]">
+                        <div className="space-y-1 text-xs text-[#475569]">
                           {f.options.map((o) => <div key={o} className="flex items-center gap-2"><input type="radio" disabled /> {o}</div>)}
                         </div>
                       ) : f.type === 'checkbox' ? (
-                        <div className="space-y-1 text-xs text-[#525651]">
+                        <div className="space-y-1 text-xs text-[#475569]">
                           {f.options.map((o) => <div key={o} className="flex items-center gap-2"><input type="checkbox" disabled /> {o}</div>)}
                         </div>
                       ) : f.type === 'boolean' ? (
-                        <div className="flex items-center gap-2 text-xs text-[#525651]"><input type="checkbox" disabled /> Yes, I confirm</div>
+                        <div className="flex items-center gap-2 text-xs text-[#475569]"><input type="checkbox" disabled /> Yes, I confirm</div>
                       ) : (
                         <input disabled type={f.type} placeholder={f.placeholder} className={`${inputCls} opacity-75`} />
                       )}
@@ -474,10 +474,10 @@ export function ClubEventWorkspacePage() {
       {/* TAB: Registrations & Responses */}
       {tab === 'Registrations' && (
         <Card className="overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#ECEAE3] flex flex-wrap justify-between items-center gap-3">
+          <div className="px-5 py-4 border-b border-[#F1F5F9] flex flex-wrap justify-between items-center gap-3">
             <div>
-              <h3 className="font-display text-lg font-semibold text-[#163A2F]">Registrations ({regs.length})</h3>
-              <p className="text-xs text-[#686B64]">Includes all custom form answers submitted by students.</p>
+              <h3 className="font-display text-lg font-semibold text-[#0F172A]">Registrations ({regs.length})</h3>
+              <p className="text-xs text-[#64748B]">Includes all custom form answers submitted by students.</p>
             </div>
             <Button size="sm" variant="secondary" onClick={() => setExportOpen(true)}>
               <Download className="h-3.5 w-3.5" /> Export Excel / CSV / PDF
@@ -488,7 +488,7 @@ export function ClubEventWorkspacePage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-[#FAF9F5] border-b border-[#ECEAE3] text-[11px] uppercase tracking-wider text-[#686B64]">
+                <thead className="bg-[#FAF9F5] border-b border-[#F1F5F9] text-[11px] uppercase tracking-wider text-[#64748B]">
                   <tr>
                     <th className="py-3 px-4 text-left">Code</th>
                     <th className="py-3 px-4 text-left">Student</th>
@@ -498,22 +498,22 @@ export function ClubEventWorkspacePage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEAE3]">
+                <tbody className="divide-y divide-[#F1F5F9]">
                   {regs.map((r) => {
                     const p = typeof r.participantId === 'object' ? r.participantId : null;
                     const ansMap = new Map((r.formResponses || []).map((x) => [x.fieldId, x.value]));
                     return (
                       <tr key={r._id} className="hover:bg-[#FAF9F5]">
-                        <td className="py-3 px-4 font-mono text-xs text-[#525651]">{r.registrationCode}</td>
+                        <td className="py-3 px-4 font-mono text-xs text-[#475569]">{r.registrationCode}</td>
                         <td className="py-3 px-4">
-                          <div className="font-medium text-[#163A2F]">{p?.name}</div>
-                          <div className="text-xs text-[#686B64]">{p?.rollNumber} &bull; {p?.email}</div>
+                          <div className="font-medium text-[#0F172A]">{p?.name}</div>
+                          <div className="text-xs text-[#64748B]">{p?.rollNumber} &bull; {p?.email}</div>
                         </td>
                         <td className="py-3 px-4"><Badge status={r.status} /></td>
                         {fields.slice(0, 3).map((f) => {
                           const v = ansMap.get(f.id);
                           return (
-                            <td key={f.id} className="py-3 px-4 text-xs text-[#3D423E]">
+                            <td key={f.id} className="py-3 px-4 text-xs text-[#334155]">
                               {Array.isArray(v) ? v.join(', ') : v === true ? 'Yes' : v !== undefined ? String(v) : '—'}
                             </td>
                           );
@@ -532,8 +532,8 @@ export function ClubEventWorkspacePage() {
       {tab === 'Announcements' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <Card className="lg:col-span-5 p-6 h-fit">
-            <h3 className="font-display text-lg font-semibold text-[#163A2F] mb-3 inline-flex items-center gap-2">
-              <Megaphone className="h-4 w-4 text-[#BF5333]" /> Post Update
+            <h3 className="font-display text-lg font-semibold text-[#0F172A] mb-3 inline-flex items-center gap-2">
+              <Megaphone className="h-4 w-4 text-[#F43F5E]" /> Post Update
             </h3>
             <form onSubmit={postAnnouncement} className="space-y-3">
               <FormField label="Headline" required>
@@ -552,10 +552,10 @@ export function ClubEventWorkspacePage() {
               (event.announcements || []).map((a, idx) => (
                 <Card key={a._id || idx} className="p-5 space-y-1">
                   <div className="flex justify-between items-start gap-2">
-                    <div className="font-semibold text-[#163A2F]">{a.title}</div>
-                    <span className="text-[11px] text-[#686B64] whitespace-nowrap">{formatDateTime(a.createdAt)}</span>
+                    <div className="font-semibold text-[#0F172A]">{a.title}</div>
+                    <span className="text-[11px] text-[#64748B] whitespace-nowrap">{formatDateTime(a.createdAt)}</span>
                   </div>
-                  <p className="text-sm text-[#525651]">{a.body}</p>
+                  <p className="text-sm text-[#475569]">{a.body}</p>
                 </Card>
               ))
             )}
@@ -585,8 +585,8 @@ export function ClubEventWorkspacePage() {
                   onClick={() => setExportFormat(opt.key)}
                   className={`flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border text-xs font-semibold transition ${
                     exportFormat === opt.key
-                      ? 'bg-[#163A2F] text-white border-[#163A2F]'
-                      : 'bg-white text-[#3D423E] border-[#DFDDD3] hover:border-[#163A2F]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#0F172A]'
                   }`}
                 >
                   {opt.icon}
@@ -608,14 +608,14 @@ export function ClubEventWorkspacePage() {
 
           <div>
             <label className="block text-xs font-semibold text-[#2E3330] mb-2">Columns to Include</label>
-            <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-3 rounded-xl bg-[#FAF9F5] border border-[#ECEAE3] text-xs">
+            <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-3 rounded-xl bg-[#FAF9F5] border border-[#F1F5F9] text-xs">
               {[
                 ...BUILTIN_EXPORT_COLS,
                 ...fields.map((f) => ({ key: `form:${f.id}`, label: `Form: ${f.label}` })),
               ].map((col) => {
                 const checked = exportCols.includes(col.key);
                 return (
-                  <label key={col.key} className="flex items-center gap-2 cursor-pointer text-[#3D423E]">
+                  <label key={col.key} className="flex items-center gap-2 cursor-pointer text-[#334155]">
                     <input
                       type="checkbox"
                       checked={checked}

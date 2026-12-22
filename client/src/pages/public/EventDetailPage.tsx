@@ -182,7 +182,7 @@ export function EventDetailPage() {
           ) : f.type === 'radio' ? (
             <div className="space-y-1.5 pt-0.5">
               {f.options.map((opt) => (
-                <label key={opt} className="flex items-center gap-2 text-sm text-[#3D423E] cursor-pointer">
+                <label key={opt} className="flex items-center gap-2 text-sm text-[#334155] cursor-pointer">
                   <input
                     type="radio"
                     name={f.id}
@@ -200,7 +200,7 @@ export function EventDetailPage() {
                 const current = Array.isArray(answers[f.id]) ? (answers[f.id] as string[]) : [];
                 const checked = current.includes(opt);
                 return (
-                  <label key={opt} className="flex items-center gap-2 text-sm text-[#3D423E] cursor-pointer">
+                  <label key={opt} className="flex items-center gap-2 text-sm text-[#334155] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={checked}
@@ -217,7 +217,7 @@ export function EventDetailPage() {
               })}
             </div>
           ) : f.type === 'boolean' ? (
-            <label className="flex items-center gap-2 text-sm text-[#3D423E] cursor-pointer">
+            <label className="flex items-center gap-2 text-sm text-[#334155] cursor-pointer">
               <input
                 type="checkbox"
                 required={f.required}
@@ -253,12 +253,12 @@ export function EventDetailPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex items-center justify-between gap-3 mb-5">
-        <Link to="/events" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#686B64] hover:text-[#163A2F]">
+        <Link to="/events" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A]">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Campus Events
         </Link>
         {(!user || user.role === 'student') && (
           <Button variant="outline" size="sm" onClick={() => void toggleSave()}>
-            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-[#BF5333] text-[#BF5333]' : ''}`} />
+            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-[#F43F5E] text-[#F43F5E]' : ''}`} />
             {isSaved ? 'Saved' : 'Save Event'}
           </Button>
         )}
@@ -269,12 +269,12 @@ export function EventDetailPage() {
         {event.posterEndpoint && (
           <>
             <img src={event.posterEndpoint} alt={event.title} className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102B22]/90 via-[#102B22]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/90 via-[#0B1020]/55 to-transparent" />
           </>
         )}
         <div className="relative space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-[#163A2F]">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-[#0F172A]">
               {cat?.name || 'Event'}
             </span>
             <Badge status={event.status} />
@@ -282,12 +282,12 @@ export function EventDetailPage() {
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-semibold leading-tight">{event.title}</h1>
           {club && (
-            <Link to={`/clubs/${club.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#E8EFEA] hover:underline">
+            <Link to={`/clubs/${club.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#EEF2FF] hover:underline">
               <BadgeCheck className="h-4 w-4 text-[#A7D3BE]" />
               Hosted by {club.name}
             </Link>
           )}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#DCE6E0] pt-1">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#E0E7FF] pt-1">
             <span className="inline-flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {formatDate(event.eventDate)}</span>
             <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" /> {event.startTime} – {event.endTime}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" /> {event.venue}</span>
@@ -296,7 +296,7 @@ export function EventDetailPage() {
       </div>
 
       {event.status === 'cancelled' && event.statusReason && (
-        <div className="mt-5 rounded-xl bg-[#FDF3F0] border border-[#F1C1B1] p-4 flex items-start gap-3 text-sm text-[#9B2C1B]">
+        <div className="mt-5 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] p-4 flex items-start gap-3 text-sm text-[#9B2C1B]">
           <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
           <div><div className="font-semibold">Event Cancelled</div><div className="text-xs mt-0.5">{event.statusReason}</div></div>
         </div>
@@ -305,23 +305,23 @@ export function EventDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
         <div className="lg:col-span-2 space-y-6">
           <Card className="p-6">
-            <h2 className="font-display text-xl font-semibold text-[#163A2F] mb-3">About this Event</h2>
-            <p className="text-sm text-[#3D423E] whitespace-pre-line leading-relaxed">{event.description}</p>
+            <h2 className="font-display text-xl font-semibold text-[#0F172A] mb-3">About this Event</h2>
+            <p className="text-sm text-[#334155] whitespace-pre-line leading-relaxed">{event.description}</p>
           </Card>
 
           {(event.announcements || []).length > 0 && (
             <Card className="p-6 space-y-4">
-              <h2 className="font-display text-xl font-semibold text-[#163A2F] inline-flex items-center gap-2">
-                <Megaphone className="h-4 w-4 text-[#BF5333]" /> Updates &amp; Announcements
+              <h2 className="font-display text-xl font-semibold text-[#0F172A] inline-flex items-center gap-2">
+                <Megaphone className="h-4 w-4 text-[#F43F5E]" /> Updates &amp; Announcements
               </h2>
               <div className="space-y-3">
                 {event.announcements!.map((a, idx) => (
-                  <div key={a._id || idx} className="rounded-lg bg-[#FAF9F5] border border-[#ECEAE3] p-4">
+                  <div key={a._id || idx} className="rounded-lg bg-[#FAF9F5] border border-[#F1F5F9] p-4">
                     <div className="flex justify-between items-start gap-2">
-                      <span className="text-sm font-semibold text-[#163A2F]">{a.title}</span>
-                      <span className="text-[11px] text-[#686B64] whitespace-nowrap">{formatDateTime(a.createdAt)}</span>
+                      <span className="text-sm font-semibold text-[#0F172A]">{a.title}</span>
+                      <span className="text-[11px] text-[#64748B] whitespace-nowrap">{formatDateTime(a.createdAt)}</span>
                     </div>
-                    <p className="text-xs text-[#525651] mt-1">{a.body}</p>
+                    <p className="text-xs text-[#475569] mt-1">{a.body}</p>
                   </div>
                 ))}
               </div>
@@ -330,24 +330,24 @@ export function EventDetailPage() {
 
           <Card className="p-6 space-y-4">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#686B64] mb-1.5">Eligibility</h3>
-              <p className="text-sm text-[#3D423E]">{event.eligibility}</p>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-1.5">Eligibility</h3>
+              <p className="text-sm text-[#334155]">{event.eligibility}</p>
             </div>
             {event.rules && (
-              <div className="pt-4 border-t border-[#ECEAE3]">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#686B64] mb-1.5">Rules &amp; Guidelines</h3>
-                <p className="text-sm text-[#3D423E] whitespace-pre-line leading-relaxed">{event.rules}</p>
+              <div className="pt-4 border-t border-[#F1F5F9]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-1.5">Rules &amp; Guidelines</h3>
+                <p className="text-sm text-[#334155] whitespace-pre-line leading-relaxed">{event.rules}</p>
               </div>
             )}
           </Card>
 
           {event.resultsPublished && (
-            <Card className="p-5 bg-[#163A2F] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <Card className="p-5 bg-[#0F172A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Trophy className="h-6 w-6 text-[#E8D09E]" />
                 <div>
                   <div className="font-display text-lg font-semibold">Official Results Published</div>
-                  <div className="text-xs text-[#BDD0C4]">View rankings and download certificates.</div>
+                  <div className="text-xs text-[#C7D2FE]">View rankings and download certificates.</div>
                 </div>
               </div>
               <Link to={`/events/${event.slug}/leaderboard`}>
@@ -360,29 +360,29 @@ export function EventDetailPage() {
         <div className="space-y-4">
           <Card className="p-6 space-y-5 sticky top-24">
             <div>
-              <div className="flex items-center justify-between text-xs text-[#686B64] mb-1.5">
+              <div className="flex items-center justify-between text-xs text-[#64748B] mb-1.5">
                 <span>Seat Allocation</span>
-                <span className="font-semibold text-[#163A2F] tabular-nums">{event.reservedSeats} / {event.maxCapacity} {event.capacityUnit === 'TEAM' ? 'teams' : 'seats'}</span>
+                <span className="font-semibold text-[#0F172A] tabular-nums">{event.reservedSeats} / {event.maxCapacity} {event.capacityUnit === 'TEAM' ? 'teams' : 'seats'}</span>
               </div>
-              <div className="h-2 rounded-full bg-[#ECEAE3] overflow-hidden">
-                <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[#A87214]' : 'bg-[#163A2F]'}`} style={{ width: `${pct}%` }} />
+              <div className="h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
+                <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[#D97706]' : 'bg-[#0F172A]'}`} style={{ width: `${pct}%` }} />
               </div>
-              <div className="flex justify-between text-[11px] text-[#686B64] mt-1.5 tabular-nums">
+              <div className="flex justify-between text-[11px] text-[#64748B] mt-1.5 tabular-nums">
                 <span>{event.confirmedSeats} confirmed</span>
                 <span>{event.heldSeats > 0 ? `${event.heldSeats} held` : `${event.availableSeats} open`}</span>
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-[#525651] border-t border-[#ECEAE3] pt-4">
-              <div className="flex justify-between"><span>Format</span><strong className="text-[#163A2F] inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" /> {event.participationType === 'team' ? `Team (${event.minTeamSize}–${event.maxTeamSize})` : 'Individual'}</strong></div>
-              <div className="flex justify-between"><span>Registration Form</span><strong className="text-[#163A2F]">{event.registrationFormFields?.length || 0} question(s)</strong></div>
-              <div className="flex justify-between"><span>Fee (Info Only)</span><strong className="text-[#163A2F]">{event.informationalFee > 0 ? `₹${event.informationalFee}` : 'Free'}</strong></div>
-              <div className="flex justify-between"><span>Closes</span><strong className="text-[#163A2F]">{formatDateTime(event.regClosesAt)}</strong></div>
+            <div className="space-y-2 text-xs text-[#475569] border-t border-[#F1F5F9] pt-4">
+              <div className="flex justify-between"><span>Format</span><strong className="text-[#0F172A] inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" /> {event.participationType === 'team' ? `Team (${event.minTeamSize}–${event.maxTeamSize})` : 'Individual'}</strong></div>
+              <div className="flex justify-between"><span>Registration Form</span><strong className="text-[#0F172A]">{event.registrationFormFields?.length || 0} question(s)</strong></div>
+              <div className="flex justify-between"><span>Fee (Info Only)</span><strong className="text-[#0F172A]">{event.informationalFee > 0 ? `₹${event.informationalFee}` : 'Free'}</strong></div>
+              <div className="flex justify-between"><span>Closes</span><strong className="text-[#0F172A]">{formatDateTime(event.regClosesAt)}</strong></div>
             </div>
 
             {canRegister ? (
               user && user.role !== 'student' ? (
-                <div className="rounded-lg bg-[#FAF9F5] border border-[#DFDDD3] p-3 text-xs text-[#686B64] text-center">
+                <div className="rounded-lg bg-[#FAF9F5] border border-[#E2E8F0] p-3 text-xs text-[#64748B] text-center">
                   Sign in with a <strong>Student</strong> account to register.
                 </div>
               ) : (
@@ -391,13 +391,13 @@ export function EventDetailPage() {
                 </Button>
               )
             ) : (
-              <div className="rounded-lg bg-[#ECEAE3] px-3 py-2.5 text-center text-xs font-medium text-[#525651]">
+              <div className="rounded-lg bg-[#F1F5F9] px-3 py-2.5 text-center text-xs font-medium text-[#475569]">
                 Registration is {event.status.replace('_', ' ')}.
               </div>
             )}
 
-            <p className="text-[11px] text-[#686B64] flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#1F5E48] shrink-0 mt-0.5" />
+            <p className="text-[11px] text-[#64748B] flex items-start gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#4F46E5] shrink-0 mt-0.5" />
               Confirmed registrations receive a unique QR entry pass immediately.
             </p>
           </Card>
@@ -419,7 +419,7 @@ export function EventDetailPage() {
           className="space-y-5"
         >
           {renderDynamicFields(event.registrationFormFields || [])}
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#ECEAE3]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F1F5F9]">
             <Button type="button" variant="outline" onClick={() => setFormOpen(false)}>Cancel</Button>
             <Button type="submit" loading={submitting}>Submit Registration</Button>
           </div>
@@ -437,19 +437,19 @@ export function EventDetailPage() {
           {myTeams.length > 0 && (
             <div className="space-y-3">
               {myTeams.map((t) => (
-                <label key={t._id} className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer ${selectedTeamId === t._id ? 'border-[#163A2F] bg-[#F3F7F4]' : 'border-[#DFDDD3]'}`}>
+                <label key={t._id} className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer ${selectedTeamId === t._id ? 'border-[#0F172A] bg-[#F3F7F4]' : 'border-[#E2E8F0]'}`}>
                   <div className="flex items-center gap-2.5">
                     <input type="radio" name="team" checked={selectedTeamId === t._id} onChange={() => setSelectedTeamId(t._id)} />
                     <div>
-                      <div className="text-sm font-semibold text-[#163A2F]">{t.name}</div>
-                      <div className="text-xs text-[#686B64]">Code: <code className="font-mono font-bold text-[#BF5333]">{t.inviteCode}</code> &bull; {t.members?.length || 0}/{t.maxSize}</div>
+                      <div className="text-sm font-semibold text-[#0F172A]">{t.name}</div>
+                      <div className="text-xs text-[#64748B]">Code: <code className="font-mono font-bold text-[#F43F5E]">{t.inviteCode}</code> &bull; {t.members?.length || 0}/{t.maxSize}</div>
                     </div>
                   </div>
                   <Badge status={t.status === 'registered' ? 'confirmed' : 'pending'}>{t.status}</Badge>
                 </label>
               ))}
               {(event.registrationFormFields || []).length > 0 && (
-                <div className="pt-3 border-t border-[#ECEAE3]">
+                <div className="pt-3 border-t border-[#F1F5F9]">
                   {renderDynamicFields(event.registrationFormFields!)}
                 </div>
               )}
@@ -459,7 +459,7 @@ export function EventDetailPage() {
             </div>
           )}
 
-          <div className="border-t border-[#ECEAE3] pt-4 space-y-3">
+          <div className="border-t border-[#F1F5F9] pt-4 space-y-3">
             <FormField label="Create a New Team">
               <div className="flex gap-2">
                 <input value={newTeamName} onChange={(e) => setNewTeamName(e.target.value)} placeholder="e.g. Byte Builders" className={inputCls} />
