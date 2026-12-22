@@ -108,13 +108,13 @@ export function OrganizerDashboard() {
       </div>
 
       <Card className="overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+        <div className="px-5 py-4 border-b border-white/[0.08] flex justify-between items-center">
           <h3 className="font-display font-bold text-navy-900">Quick Access — Your Events</h3>
           <Link to="/organizer/events" className="text-xs font-semibold text-burgundy-700 hover:underline">Manage all</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="py-3 px-4 text-left">Event</th>
                 <th className="py-3 px-4 text-left">Status</th>
@@ -122,7 +122,7 @@ export function OrganizerDashboard() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.07]">
               {data.eventWise.map((ev) => (
                 <tr key={ev._id}>
                   <td className="py-3 px-4 font-semibold text-navy-900 flex items-center gap-2">
@@ -228,7 +228,7 @@ export function ManageEventsPage() {
                     {ev.capacityUnit === 'TEAM' ? 'teams' : 'seats'}
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <Link to={`/organizer/events/${ev._id}`}>
                       <Button size="sm">Manage Workspace</Button>
@@ -460,7 +460,7 @@ export function EventFormPage() {
           </div>
 
           {form.participationType === 'team' && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-700/70">
               <FormField label="Capacity Unit">
                 <select value={form.capacityUnit} onChange={(e) => setForm({ ...form, capacityUnit: e.target.value as 'TEAM' | 'PARTICIPANT' })} className={inputCls}>
                   <option value="TEAM">Per Team</option>
@@ -506,7 +506,7 @@ export function EventFormPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
             <FormField label="Upload Event Poster (GridFS)" hint="PNG, JPEG, or WebP up to 2 MB (SVG blocked)">
-              <label className="flex items-center gap-2 px-3.5 py-2 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50 text-xs text-slate-600">
+              <label className="flex items-center gap-2 px-3.5 py-2.5 border border-dashed border-slate-600 rounded-xl cursor-pointer hover:bg-white/5 text-xs text-slate-300">
                 <Upload className="h-4 w-4" />
                 <span className="truncate">{posterFile ? posterFile.name : 'Choose poster image...'}</span>
                 <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => setPosterFile(e.target.files?.[0] || null)} />
@@ -522,7 +522,7 @@ export function EventFormPage() {
             </label>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+          <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.08]">
             <Button type="button" variant="outline" onClick={() => navigate('/organizer/events')}>Cancel</Button>
             <Button type="submit" loading={saving}>{isEdit ? 'Save Changes' : 'Create Draft Event'}</Button>
           </div>

@@ -384,12 +384,12 @@ export function CheckInScannerPage() {
           {/* Status Feedback Banner */}
           {outcome && (
             <div
-              className={`rounded-xl border-2 p-5 flex items-start gap-3.5 ${
+              className={`rounded-xl border p-5 flex items-start gap-3.5 ${
                 outcome.kind === 'valid'
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                  ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
                   : outcome.kind === 'duplicate'
-                  ? 'bg-amber-50 border-amber-300 text-amber-900'
-                  : 'bg-rose-50 border-rose-300 text-rose-900'
+                  ? 'bg-amber-500/15 border-amber-400/40 text-amber-200'
+                  : 'bg-rose-500/15 border-rose-400/40 text-rose-200'
               }`}
             >
               {outcome.kind === 'valid' ? (
@@ -425,7 +425,7 @@ export function CheckInScannerPage() {
               </div>
             )}
             {cameraError && (
-              <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">{cameraError}</div>
+              <div className="rounded-xl bg-amber-500/10 border border-amber-400/35 p-3 text-xs text-amber-200">{cameraError}</div>
             )}
           </Card>
 
@@ -469,7 +469,7 @@ export function CheckInScannerPage() {
                 </Button>
               </form>
               {searchResults.length > 0 && (
-                <div className="divide-y divide-slate-100 max-h-60 overflow-y-auto pt-1">
+                <div className="divide-y divide-white/[0.07] max-h-60 overflow-y-auto pt-1">
                   {searchResults.map((p) => (
                     <div key={p.registrationId} className="py-2 flex items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
@@ -547,7 +547,7 @@ export function CheckInActivityPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-900/80 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="py-3 px-4 text-left">Participant</th>
                 <th className="py-3 px-4 text-left">Code</th>
@@ -556,7 +556,7 @@ export function CheckInActivityPage() {
                 <th className="py-3 px-4 text-left">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.07]">
               {records.map((rec) => {
                 const p = typeof rec.registrationId?.participantId === 'object' ? rec.registrationId.participantId : null;
                 return (

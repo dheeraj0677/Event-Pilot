@@ -75,12 +75,12 @@ export function NotificationsPage() {
           description="Notifications for event updates, offers, and results will show up here."
         />
       ) : (
-        <Card className="divide-y divide-slate-100 overflow-hidden">
+        <Card className="divide-y divide-white/[0.07] overflow-hidden">
           {items.map((n) => (
             <div
               key={n._id}
               className={`p-4 flex items-start justify-between gap-4 transition ${
-                n.isRead ? 'bg-white' : 'bg-navy-50/40'
+                n.isRead ? 'bg-transparent' : 'bg-cyan-400/[0.06]'
               }`}
             >
               <div className="space-y-1">
@@ -158,7 +158,7 @@ export function ProfilePage() {
       <PageHeader title="Account Profile" subtitle={`Signed in as ${humanizeStatus(user?.role || '')}`} />
 
       <Card className="p-6">
-        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/[0.08]">
           <div className="h-10 w-10 rounded-full bg-navy-900 text-white flex items-center justify-center">
             <UserIcon className="h-5 w-5" />
           </div>

@@ -63,8 +63,8 @@ export function LeaderboardPublicPage() {
       />
 
       {board.hasUnresolvedTies && (
-        <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-start gap-3 text-xs text-amber-900">
-          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+        <div className="mb-5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-4 flex items-start gap-3 text-xs text-amber-200">
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
           <div>
             <strong>Unresolved Tie(s) Detected:</strong> Standard competition ranking is shown with joint ranks. No winner is artificially invented.
           </div>
@@ -81,7 +81,7 @@ export function LeaderboardPublicPage() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-900/80 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left">Rank</th>
                   <th className="py-3 px-4 text-left">Participant / Team</th>
@@ -94,9 +94,9 @@ export function LeaderboardPublicPage() {
                   <th className="py-3 px-4 text-left">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.07]">
                 {board.entries.map((entry) => (
-                  <tr key={entry.registrationId} className={entry.rank <= 3 ? 'bg-amber-50/20' : ''}>
+                  <tr key={entry.registrationId} className={entry.rank <= 3 ? 'bg-amber-400/[0.06]' : ''}>
                     <td className="py-3.5 px-4 font-display font-bold text-navy-900 tabular-nums whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5">
                         {entry.rank <= 3 && (

@@ -87,7 +87,7 @@ export function JudgeEventsPage() {
                 <Badge status={a.status} />
               </div>
               <p className="text-xs text-slate-500">{formatDate(a.eventId?.eventDate)} &bull; {a.eventId?.venue}</p>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] text-xs">
                 <span>Submitted: <strong>{a.submittedCount || 0}</strong></span>
                 <Link to={`/judge/events/${a.eventId?._id}`}>
                   <Button size="sm">Evaluate Participants</Button>
@@ -220,7 +220,7 @@ export function EvaluationFormPage() {
                   className={`w-full text-left p-3 rounded-lg transition border ${
                     selectedRegId === registration._id
                       ? 'bg-navy-50 border-navy-300'
-                      : 'border-transparent hover:bg-slate-50'
+                      : 'border-transparent hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -243,7 +243,7 @@ export function EvaluationFormPage() {
           <Card className="lg:col-span-2 p-6 space-y-5">
             {currentItem && (
               <>
-                <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/[0.08]">
                   <div>
                     <h2 className="font-display font-bold text-lg text-navy-900">
                       {currentItem.registration.teamId?.name ||
@@ -264,7 +264,7 @@ export function EvaluationFormPage() {
                 </div>
 
                 {isLocked && (
-                  <div className="rounded-lg bg-teal-50 border border-teal-200 px-3.5 py-2.5 text-xs text-teal-800 flex items-center gap-2">
+                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3.5 py-2.5 text-xs text-emerald-200 flex items-center gap-2">
                     <Lock className="h-4 w-4 shrink-0" />
                     Submitted on {formatDateTime(currentItem.evaluation?.submittedAt)}. Locked against edits; contact organizer to reopen.
                   </div>
@@ -371,7 +371,7 @@ export function ScoringHistoryPage() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <thead className="bg-slate-900/80 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left">Event</th>
                   <th className="py-3 px-4 text-left">Participant / Team</th>
@@ -379,7 +379,7 @@ export function ScoringHistoryPage() {
                   <th className="py-3 px-4 text-left">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.07]">
                 {items.map((ev) => {
                   const evObj = typeof ev.eventId === 'object' ? ev.eventId : null;
                   const regObj = typeof ev.registrationId === 'object' ? ev.registrationId : null;

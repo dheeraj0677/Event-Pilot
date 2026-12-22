@@ -60,29 +60,29 @@ export function VerifyCertificatePage() {
         <p className="mt-2 text-[11px] text-slate-500">Demo certificate code: <code className="font-mono">CERT-CV27-0001</code></p>
 
         {error && (
-          <div className="mt-5 rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-center gap-3 text-sm text-rose-800">
+          <div className="mt-5 rounded-xl bg-rose-500/15 border border-rose-500/35 p-4 flex items-center gap-3 text-sm text-rose-200">
             <XCircle className="h-5 w-5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {result && (
-          <div className="mt-5 rounded-xl bg-teal-50 border border-teal-200 p-5 space-y-3">
+          <div className="mt-5 rounded-xl bg-emerald-500/10 border border-emerald-400/35 p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-teal-800 font-display font-bold">
+              <div className="flex items-center gap-2 text-emerald-300 font-display font-bold">
                 <CheckCircle2 className="h-5 w-5" />
                 Verified Authentic Certificate
               </div>
               {result.isDemoData && <DemoBadge compact />}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-teal-200/70">
-              <div><span className="text-slate-500 block">Recipient</span><strong className="text-navy-900">{result.participantName}</strong></div>
-              <div><span className="text-slate-500 block">Code</span><strong className="font-mono text-navy-900">{result.certificateCode}</strong></div>
-              <div><span className="text-slate-500 block">Event</span><strong className="text-navy-900">{result.eventTitle}</strong></div>
-              <div><span className="text-slate-500 block">Date &amp; Venue</span><strong className="text-navy-900">{formatDate(result.eventDate)} &bull; {result.venue}</strong></div>
-              {result.teamName && <div><span className="text-slate-500 block">Team</span><strong className="text-navy-900">{result.teamName}</strong></div>}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-emerald-400/20">
+              <div><span className="text-slate-400 block">Recipient</span><strong className="text-white">{result.participantName}</strong></div>
+              <div><span className="text-slate-400 block">Code</span><strong className="font-mono text-white">{result.certificateCode}</strong></div>
+              <div><span className="text-slate-400 block">Event</span><strong className="text-white">{result.eventTitle}</strong></div>
+              <div><span className="text-slate-400 block">Date &amp; Venue</span><strong className="text-white">{formatDate(result.eventDate)} &bull; {result.venue}</strong></div>
+              {result.teamName && <div><span className="text-slate-400 block">Team</span><strong className="text-white">{result.teamName}</strong></div>}
             </div>
-            <div className="text-[11px] text-teal-700 flex items-center gap-1.5 pt-1">
+            <div className="text-[11px] text-emerald-300 flex items-center gap-1.5 pt-1">
               <Award className="h-3.5 w-3.5" /> Issued via EventPilot official published results record.
             </div>
           </div>

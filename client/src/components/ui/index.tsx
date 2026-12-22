@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, Inbox, X } from 'lucide-react';
 import { cn, humanizeStatus } from '../../lib/format';
 
-// Button
+// Button — institutional luminous styling
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
   size?: 'sm' | 'md' | 'lg';
@@ -19,24 +19,30 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variants: Record<string, string> = {
-    primary: 'bg-navy-900 text-white hover:bg-navy-700 shadow-sm',
-    secondary: 'bg-burgundy-700 text-white hover:bg-burgundy-800 shadow-sm',
-    outline: 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-navy-900',
-    ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-navy-900',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-sm',
-    success: 'bg-teal-700 text-white hover:bg-teal-800 shadow-sm',
+    primary:
+      'bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 hover:from-cyan-300 hover:to-sky-400 shadow-[0_0_20px_rgba(34,211,238,0.28)] font-semibold',
+    secondary:
+      'bg-white text-slate-950 hover:bg-slate-200 shadow-[0_4px_20px_rgba(255,255,255,0.12)] font-semibold',
+    outline:
+      'bg-slate-900/60 text-slate-200 border border-slate-700/80 hover:border-cyan-400/60 hover:bg-slate-800/80 hover:text-white',
+    ghost:
+      'bg-transparent text-slate-400 hover:bg-white/5 hover:text-white',
+    danger:
+      'bg-rose-500/20 text-rose-200 border border-rose-500/40 hover:bg-rose-500/30',
+    success:
+      'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30',
   };
   const sizes: Record<string, string> = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5',
+    sm: 'px-3.5 py-1.5 text-xs gap-1.5',
     md: 'px-4 py-2 text-sm gap-2',
-    lg: 'px-5 py-2.5 text-sm gap-2 font-semibold',
+    lg: 'px-6 py-3 text-sm gap-2 font-semibold',
   };
   return (
     <button
       {...props}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap',
+        'inline-flex items-center justify-center rounded-full font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap',
         variants[variant],
         sizes[size],
         className
@@ -50,7 +56,7 @@ export function Button({
   );
 }
 
-// Card
+// Card — dark bento glass surface
 export function Card({
   className,
   children,
@@ -61,7 +67,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'bg-white border border-slate-200 rounded-xl shadow-card',
+        'glass-surface rounded-2xl text-slate-200 dark-card-table transition-all duration-200',
         className
       )}
     >
@@ -85,54 +91,54 @@ export function StatCard({
   accent?: 'navy' | 'burgundy' | 'teal' | 'amber';
 }) {
   const accentClasses: Record<string, string> = {
-    navy: 'bg-navy-50 text-navy-900',
-    burgundy: 'bg-burgundy-50 text-burgundy-700',
-    teal: 'bg-teal-50 text-teal-700',
-    amber: 'bg-amber-50 text-amber-700',
+    navy: 'bg-sky-500/15 text-sky-300 border border-sky-400/25',
+    burgundy: 'bg-indigo-500/15 text-indigo-300 border border-indigo-400/25',
+    teal: 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25',
+    amber: 'bg-amber-500/15 text-amber-300 border border-amber-400/25',
   };
   return (
-    <Card className="p-5 flex flex-col justify-between gap-3">
+    <Card className="p-5 flex flex-col justify-between gap-3 hover:border-cyan-400/35">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</span>
-        {icon && <div className={cn('p-2 rounded-lg', accentClasses[accent])}>{icon}</div>}
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">{label}</span>
+        {icon && <div className={cn('p-2 rounded-xl', accentClasses[accent])}>{icon}</div>}
       </div>
       <div>
-        <div className="text-2xl font-display font-bold text-navy-900 tabular-nums">{value}</div>
-        {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+        <div className="text-3xl font-display font-bold text-white tabular-nums tracking-tight">{value}</div>
+        {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
       </div>
     </Card>
   );
 }
 
-// Badge
+// Badge — luminous dark-mode pills
 const STATUS_STYLES: Record<string, string> = {
-  draft: 'bg-slate-100 text-slate-700 border-slate-200',
-  published: 'bg-navy-50 text-navy-700 border-navy-200',
-  registration_open: 'bg-teal-50 text-teal-700 border-teal-200',
-  full: 'bg-amber-50 text-amber-800 border-amber-200',
-  completed: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
-  pending: 'bg-slate-100 text-slate-700 border-slate-200',
-  confirmed: 'bg-teal-50 text-teal-700 border-teal-200',
-  waitlisted: 'bg-amber-50 text-amber-800 border-amber-200',
-  waiting: 'bg-amber-50 text-amber-800 border-amber-200',
-  offered: 'bg-burgundy-50 text-burgundy-700 border-burgundy-200',
-  accepted: 'bg-teal-50 text-teal-700 border-teal-200',
-  declined: 'bg-slate-100 text-slate-600 border-slate-200',
-  expired: 'bg-rose-50 text-rose-700 border-rose-200',
-  bypassed: 'bg-slate-100 text-slate-600 border-slate-200',
-  attended: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  absent: 'bg-rose-50 text-rose-700 border-rose-200',
-  present: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  revoked: 'bg-rose-50 text-rose-700 border-rose-200',
-  corrected: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  active: 'bg-teal-50 text-teal-700 border-teal-200',
-  suspended: 'bg-rose-50 text-rose-700 border-rose-200',
-  deactivated: 'bg-slate-100 text-slate-600 border-slate-200',
-  assigned: 'bg-navy-50 text-navy-700 border-navy-200',
-  in_progress: 'bg-amber-50 text-amber-800 border-amber-200',
-  submitted: 'bg-teal-50 text-teal-700 border-teal-200',
-  reopened: 'bg-amber-50 text-amber-800 border-amber-200',
+  draft: 'bg-slate-800/80 text-slate-300 border-slate-600/50',
+  published: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+  registration_open: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  full: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+  completed: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+  cancelled: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+  pending: 'bg-slate-800/80 text-slate-300 border-slate-600/50',
+  confirmed: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  waitlisted: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+  waiting: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+  offered: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40',
+  accepted: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  declined: 'bg-slate-800/80 text-slate-400 border-slate-700',
+  expired: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+  bypassed: 'bg-slate-800/80 text-slate-400 border-slate-700',
+  attended: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35',
+  absent: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+  present: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35',
+  revoked: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+  corrected: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+  active: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  suspended: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+  deactivated: 'bg-slate-800/80 text-slate-400 border-slate-700',
+  assigned: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+  in_progress: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+  submitted: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  reopened: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
 };
 
 export function Badge({
@@ -144,11 +150,11 @@ export function Badge({
   status?: string;
   className?: string;
 }) {
-  const tone = (status && STATUS_STYLES[status]) || 'bg-slate-100 text-slate-700 border-slate-200';
+  const tone = (status && STATUS_STYLES[status]) || 'bg-slate-800/80 text-slate-300 border-slate-700/70';
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border whitespace-nowrap',
+        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap',
         tone,
         className
       )}
@@ -174,19 +180,19 @@ export function FormField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide">
+      <label className="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider">
         {label}
-        {required && <span className="text-burgundy-600 ml-0.5">*</span>}
+        {required && <span className="text-cyan-400 ml-0.5">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
+      {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
+      {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
     </div>
   );
 }
 
 export const inputCls =
-  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-700 focus:ring-2 focus:ring-navy-100 transition outline-none';
+  'w-full rounded-xl border border-slate-700/80 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition outline-none';
 
 // Modal
 export function Modal({
@@ -207,7 +213,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -215,22 +221,22 @@ export function Modal({
     >
       <div
         className={cn(
-          'w-full bg-white rounded-2xl border border-slate-200 shadow-elevated overflow-hidden max-h-[90vh] flex flex-col',
+          'w-full glass-surface rounded-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-700/70',
           maxWidth
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div className="px-6 py-4 border-b border-slate-800 flex items-start justify-between gap-4">
           <div>
-            <h2 id="modal-title" className="text-lg font-display font-bold text-navy-900">
+            <h2 id="modal-title" className="text-lg font-display font-bold text-white">
               {title}
             </h2>
-            {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
+            {description && <p className="text-xs text-slate-400 mt-0.5">{description}</p>}
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -243,7 +249,7 @@ export function Modal({
 
 // Skeleton
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse bg-slate-200/80 rounded-lg', className)} />;
+  return <div className={cn('animate-pulse bg-slate-800/70 rounded-xl border border-white/5', className)} />;
 }
 
 export function PageSkeleton() {
@@ -255,10 +261,10 @@ export function PageSkeleton() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((i) => (
-          <Skeleton key={i} className="h-28 rounded-xl" />
+          <Skeleton key={i} className="h-28 rounded-2xl" />
         ))}
       </div>
-      <Skeleton className="h-72 rounded-xl" />
+      <Skeleton className="h-72 rounded-2xl" />
     </div>
   );
 }
@@ -276,12 +282,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="text-center py-12 px-6 border border-dashed border-slate-300 rounded-xl bg-white">
-      <div className="mx-auto w-11 h-11 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+    <div className="text-center py-12 px-6 border border-dashed border-slate-700/80 rounded-2xl bg-slate-900/40">
+      <div className="mx-auto w-11 h-11 rounded-full bg-slate-800 text-cyan-300 border border-slate-700 flex items-center justify-center mb-3">
         {icon || <Inbox className="h-5 w-5" />}
       </div>
-      <h3 className="text-sm font-semibold text-navy-900">{title}</h3>
-      <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">{description}</p>
+      <h3 className="text-sm font-semibold text-white">{title}</h3>
+      <p className="mt-1 text-xs text-slate-400 max-w-sm mx-auto">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -296,12 +302,12 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3">
-        <AlertCircle className="h-5 w-5 text-rose-600 mt-0.5 shrink-0" />
+        <AlertCircle className="h-5 w-5 text-rose-400 mt-0.5 shrink-0" />
         <div>
-          <h3 className="text-sm font-semibold text-rose-900">Unable to load data</h3>
-          <p className="text-xs text-rose-700 mt-0.5">{message}</p>
+          <h3 className="text-sm font-semibold text-rose-200">Unable to load data</h3>
+          <p className="text-xs text-rose-300/90 mt-0.5">{message}</p>
         </div>
       </div>
       {onRetry && (
@@ -329,10 +335,10 @@ export function PageHeader({
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="text-2xl font-display font-bold text-navy-900 tracking-tight">{title}</h1>
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">{title}</h1>
           {badge}
         </div>
-        {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-slate-400 mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2.5 flex-wrap">{actions}</div>}
     </div>

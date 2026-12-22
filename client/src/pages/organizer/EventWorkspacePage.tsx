@@ -347,7 +347,7 @@ export function EventWorkspacePage() {
       {/* TAB: Registrations */}
       {tab === 'Registrations' && (
         <Card className="overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+          <div className="px-5 py-4 border-b border-white/[0.08] flex justify-between items-center">
             <h3 className="font-display font-bold text-navy-900">Registered Roster ({regs.length})</h3>
             <Button size="sm" variant="outline" onClick={() => void downloadProtectedCsv(`/events/${event._id}/export/registrations.csv`, 'registrations.csv')}>
               <Download className="h-3.5 w-3.5" /> Export CSV
@@ -358,7 +358,7 @@ export function EventWorkspacePage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3 px-4 text-left">Code</th>
                     <th className="py-3 px-4 text-left">Participant / Team</th>
@@ -367,7 +367,7 @@ export function EventWorkspacePage() {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/[0.07]">
                   {regs.map((r) => {
                     const p = typeof r.participantId === 'object' ? r.participantId : null;
                     return (
@@ -409,7 +409,7 @@ export function EventWorkspacePage() {
       {/* TAB: Waitlist */}
       {tab === 'Waitlist' && (
         <Card className="overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100">
+          <div className="px-5 py-4 border-b border-white/[0.08]">
             <h3 className="font-display font-bold text-navy-900">Smart Waitlist Queue ({waitlist.length})</h3>
             <p className="text-xs text-slate-500">Policy: <strong>{event.waitlistPolicy}</strong> &bull; Offer window: <strong>{event.waitlistOfferHours}h</strong></p>
           </div>
@@ -418,7 +418,7 @@ export function EventWorkspacePage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3 px-4 text-left">Ticket</th>
                     <th className="py-3 px-4 text-left">Participant / Team</th>
@@ -427,7 +427,7 @@ export function EventWorkspacePage() {
                     <th className="py-3 px-4 text-right">Override Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/[0.07]">
                   {waitlist.map((w) => {
                     const p = typeof w.participantId === 'object' ? w.participantId : null;
                     return (
@@ -534,10 +534,10 @@ export function EventWorkspacePage() {
           </Card>
 
           <Card className="lg:col-span-2 overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 font-display font-bold text-navy-900">
+            <div className="px-5 py-4 border-b border-white/[0.08] font-display font-bold text-navy-900">
               Assigned Volunteers ({volunteers.length})
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/[0.07]">
               {volunteers.length === 0 ? (
                 <div className="p-8 text-center text-xs text-slate-500">No volunteers assigned yet.</div>
               ) : (
@@ -604,10 +604,10 @@ export function EventWorkspacePage() {
           </Card>
 
           <Card className="lg:col-span-2 overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 font-display font-bold text-navy-900">
+            <div className="px-5 py-4 border-b border-white/[0.08] font-display font-bold text-navy-900">
               Judging Panel ({judges.length})
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/[0.07]">
               {judges.length === 0 ? (
                 <div className="p-8 text-center text-xs text-slate-500">No judges assigned yet.</div>
               ) : (
@@ -644,7 +644,7 @@ export function EventWorkspacePage() {
           </div>
           <div className="space-y-3">
             {criteria.map((c, idx) => (
-              <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-xl bg-slate-900/60 border border-slate-700/70">
                 <input
                   value={c.name}
                   onChange={(e) => {
@@ -702,7 +702,7 @@ export function EventWorkspacePage() {
             <StatCard label="Attendance Rate" value={`${attendance.summary.attendanceRate}%`} accent="burgundy" />
           </div>
           <Card className="overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+            <div className="px-5 py-4 border-b border-white/[0.08] flex justify-between items-center">
               <h3 className="font-display font-bold text-navy-900">Attendance Log</h3>
               <Button size="sm" variant="outline" onClick={() => void downloadProtectedCsv(`/events/${event._id}/export/attendance.csv`, 'attendance.csv')}>
                 <Download className="h-3.5 w-3.5" /> Export CSV
@@ -710,7 +710,7 @@ export function EventWorkspacePage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3 px-4 text-left">Participant</th>
                     <th className="py-3 px-4 text-left">Code</th>
@@ -720,7 +720,7 @@ export function EventWorkspacePage() {
                     <th className="py-3 px-4 text-right">Correction</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/[0.07]">
                   {attendance.records.map((rec) => {
                     const p = typeof rec.registrationId?.participantId === 'object' ? rec.registrationId.participantId : null;
                     return (
@@ -803,7 +803,7 @@ export function EventWorkspacePage() {
           </Card>
 
           {leaderboard.hasUnresolvedTies && (
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-center gap-3 text-xs text-amber-900">
+            <div className="rounded-xl bg-amber-500/10 border border-amber-400/35 p-4 flex items-center gap-3 text-xs text-amber-200">
               <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
               Unresolved tie(s) detected ({leaderboard.unresolvedTieCount} entries). Configure a tie-breaker or publish with joint ranks.
             </div>
@@ -812,7 +812,7 @@ export function EventWorkspacePage() {
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3 px-4 text-left">Rank</th>
                     <th className="py-3 px-4 text-left">Participant / Team</th>
@@ -820,7 +820,7 @@ export function EventWorkspacePage() {
                     <th className="py-3 px-4 text-left">Tie Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/[0.07]">
                   {leaderboard.entries.map((e) => (
                     <tr key={e.registrationId}>
                       <td className="py-3 px-4 font-display font-bold text-navy-900 tabular-nums">#{e.rank}</td>

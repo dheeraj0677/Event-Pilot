@@ -89,7 +89,7 @@ export function AdminDashboard() {
             <h3 className="font-display font-bold text-navy-900">Recent Audit Activity</h3>
             <Link to="/admin/audit-logs" className="text-xs font-semibold text-burgundy-700 hover:underline">View logs</Link>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-white/[0.07]">
             {data.recentActivity.slice(0, 6).map((a) => (
               <div key={a._id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div>
@@ -196,7 +196,7 @@ export function AdminUsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left">User</th>
                   <th className="py-3 px-4 text-left">Role</th>
@@ -205,7 +205,7 @@ export function AdminUsersPage() {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.07]">
                 {users.map((u) => (
                   <tr key={u._id}>
                     <td className="py-3 px-4">
@@ -289,7 +289,7 @@ export function AdminEventsPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="py-3 px-4 text-left">Event</th>
                 <th className="py-3 px-4 text-left">Organizer</th>
@@ -299,7 +299,7 @@ export function AdminEventsPage() {
                 <th className="py-3 px-4 text-right">Manage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.07]">
               {events.map((ev) => {
                 const org = typeof ev.organizerId === 'object' ? ev.organizerId : null;
                 return (
@@ -439,7 +439,7 @@ export function AdminAuditLogsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left">Timestamp</th>
                   <th className="py-3 px-4 text-left">Action</th>
@@ -448,7 +448,7 @@ export function AdminAuditLogsPage() {
                   <th className="py-3 px-4 text-left">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.07]">
                 {logs.map((l) => (
                   <tr key={l._id}>
                     <td className="py-3 px-4 text-xs text-slate-500 whitespace-nowrap tabular-nums">{formatDateTime(l.createdAt)}</td>

@@ -185,7 +185,7 @@ export function EventDetailPage() {
       </div>
 
       {event.status === 'cancelled' && event.statusReason && (
-        <div className="mt-5 rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3 text-sm text-rose-800">
+        <div className="mt-5 rounded-xl bg-rose-500/15 border border-rose-500/35 p-4 flex items-start gap-3 text-sm text-rose-200">
           <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
           <div>
             <div className="font-semibold">Event Cancelled</div>
@@ -208,7 +208,7 @@ export function EventDetailPage() {
               <p className="text-sm text-slate-700">{event.eligibility}</p>
             </div>
             {event.rules && (
-              <div className="pt-4 border-t border-slate-100">
+              <div className="pt-4 border-t border-white/[0.08]">
                 <h3 className="font-display font-bold text-navy-900 text-sm uppercase tracking-wide mb-2">Rules &amp; Guidelines</h3>
                 <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">{event.rules}</p>
               </div>
@@ -245,7 +245,7 @@ export function EventDetailPage() {
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${util >= 100 ? 'bg-amber-500' : 'bg-teal-600'}`}
+                  className={`h-full rounded-full transition-all ${util >= 100 ? 'bg-amber-400' : 'bg-gradient-to-r from-cyan-400 to-emerald-400'}`}
                   style={{ width: `${util}%` }}
                 />
               </div>
@@ -260,7 +260,7 @@ export function EventDetailPage() {
               )}
             </div>
 
-            <div className="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
+            <div className="space-y-2 text-xs text-slate-600 border-t border-white/[0.08] pt-4">
               <div className="flex justify-between">
                 <span className="text-slate-500">Format</span>
                 <span className="font-semibold text-navy-900 inline-flex items-center gap-1">
@@ -296,7 +296,7 @@ export function EventDetailPage() {
 
             {canRegister ? (
               user && user.role !== 'student' ? (
-                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600 text-center">
+                <div className="rounded-xl bg-slate-900/70 border border-slate-700/70 p-3 text-xs text-slate-300 text-center">
                   Registrations are restricted to <strong>Student</strong> accounts. Signed in as <strong>{user.role}</strong>.
                 </div>
               ) : event.participationType === 'team' ? (

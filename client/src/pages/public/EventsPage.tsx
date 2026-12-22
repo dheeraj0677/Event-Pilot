@@ -200,9 +200,9 @@ export function EventsPage() {
                         </div>
                       </div>
 
-                      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${util >= 100 ? 'bg-amber-500' : 'bg-teal-600'}`}
+                          className={`h-full rounded-full ${util >= 100 ? 'bg-amber-400' : 'bg-gradient-to-r from-cyan-400 to-emerald-400'}`}
                           style={{ width: `${util}%` }}
                         />
                       </div>

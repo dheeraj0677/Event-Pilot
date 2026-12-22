@@ -54,7 +54,7 @@ export function LoginPage() {
         <Card className="p-6">
           <form onSubmit={submit} className="space-y-4">
             {error && (
-              <div className="rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              <div className="rounded-xl bg-rose-500/15 border border-rose-500/35 px-3.5 py-2.5 text-xs font-medium text-rose-200">
                 {error}
               </div>
             )}
@@ -94,9 +94,9 @@ export function LoginPage() {
         </Card>
 
         {/* Dev-only demo credential quick fill */}
-        <Card className="p-4 bg-slate-50/80">
+        <Card className="p-4">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Quick-Fill Demo Accounts
             </span>
             <DemoBadge compact />
@@ -111,7 +111,7 @@ export function LoginPage() {
                   setPassword(acc.pass);
                   setError('');
                 }}
-                className="px-2.5 py-1 text-[11px] font-medium rounded-md border border-slate-200 bg-white hover:border-navy-700 hover:text-navy-900 transition"
+                className="px-3 py-1 text-[11px] font-medium rounded-full border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:border-cyan-400/60 hover:text-cyan-200 transition"
               >
                 {acc.label}
               </button>
@@ -166,7 +166,7 @@ export function RegisterPage() {
         <Card className="p-6">
           <form onSubmit={submit} className="space-y-4">
             {error && (
-              <div className="rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              <div className="rounded-xl bg-rose-500/15 border border-rose-500/35 px-3.5 py-2.5 text-xs font-medium text-rose-200">
                 {error}
               </div>
             )}

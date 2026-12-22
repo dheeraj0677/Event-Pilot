@@ -6,6 +6,7 @@
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -13,11 +14,22 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900;
+    background-color: #060a14;
+    color: #e2e8f0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 85% 15%, rgba(99, 102, 241, 0.08), transparent 65%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-navy-700;
+    outline: 2px solid rgba(34, 211, 238, 0.8);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: #0b1222;
+    color: #f1f5f9;
   }
 }
 
@@ -25,45 +37,99 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
+/* Subtle institutional grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Dark glass bento surface */
+.glass-surface {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(9, 15, 29, 0.90) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  box-shadow: 0 10px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-surface-hover:hover {
+  border-color: rgba(34, 211, 238, 0.36);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 18px 48px -12px rgba(14, 165, 233, 0.22);
+}
+
+/* Subtle pulse ring for live status indicators */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0); }
+}
+.pulse-dot {
+  animation: pulseGlow 2.4s infinite;
+}
+
+/* Dark scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #060a14;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400;
+  background: rgba(34, 211, 238, 0.45);
 }
 
-/* Event banner geometric accents */
+/* Event banners — deep institutional luminous gradients */
 .banner-navy {
-  background: linear-gradient(135deg, #061224 0%, #0b1f3a 55%, #1e416e 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
+    linear-gradient(135deg, #060b16 0%, #0d1a33 55%, #0c2c4d 100%);
 }
 .banner-burgundy {
-  background: linear-gradient(135deg, #501222 0%, #7a1c33 55%, #a63a57 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.4), transparent 55%),
+    linear-gradient(135deg, #0a0c1c 0%, #171e42 55%, #1e2959 100%);
 }
 .banner-teal {
-  background: linear-gradient(135deg, #0b1f3a 0%, #0f766e 65%, #14b8a6 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.35), transparent 55%),
+    linear-gradient(135deg, #051116 0%, #0b2630 60%, #0e3a42 100%);
 }
 .banner-indigo {
-  background: linear-gradient(135deg, #0b1f3a 0%, #312e81 60%, #4338ca 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.4), transparent 55%),
+    linear-gradient(135deg, #070a18 0%, #181a40 60%, #24215a 100%);
 }
 .banner-amber {
-  background: linear-gradient(135deg, #451a03 0%, #92400e 60%, #b45309 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.28), transparent 55%),
+    linear-gradient(135deg, #140d05 0%, #291b09 60%, #3d280c 100%);
 }
 .banner-slate {
-  background: linear-gradient(135deg, #0f172a 0%, #334155 60%, #475569 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(148, 163, 184, 0.28), transparent 55%),
+    linear-gradient(135deg, #070b14 0%, #162033 60%, #243047 100%);
 }
 
-/* Print layout for verifiable EventPilot certificates */
+/* Override light utility classes inside dark theme cleanly for consistent SaaS polish */
+.dark-card-table thead {
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+.dark-card-table tbody tr {
+  border-color: rgba(148, 163, 184, 0.09);
+}
+.dark-card-table tbody tr:hover {
+  background-color: rgba(34, 211, 238, 0.04);
+}
+
+/* Print layout for formal white certificates */
 @media print {
+  html {
+    color-scheme: light !important;
+  }
   body {
     background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
   }
   .no-print {
     display: none !important;
@@ -74,6 +140,8 @@
     margin: 0 !important;
     width: 100% !important;
     max-width: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
     page-break-inside: avoid;
   }
 }
