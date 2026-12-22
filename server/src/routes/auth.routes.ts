@@ -16,6 +16,7 @@ const router = Router();
 router.get('/csrf', asyncHandler(authCtrl.getCsrf));
 router.post('/register', authLimiter, validate({ body: registerSchema }), asyncHandler(authCtrl.register));
 router.post('/login', authLimiter, validate({ body: loginSchema }), asyncHandler(authCtrl.login));
+router.post('/google', authLimiter, asyncHandler(authCtrl.googleLogin));
 router.post('/refresh', authLimiter, asyncHandler(authCtrl.refresh));
 router.post('/logout', asyncHandler(authCtrl.logout));
 router.get('/me', verifyJWT, asyncHandler(authCtrl.me));

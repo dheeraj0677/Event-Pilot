@@ -25,11 +25,11 @@ const router = Router();
 
 // Public event listing & owned events listing (must precede /:id!)
 router.get('/', asyncHandler(eventCtrl.getPublicEvents));
-router.get('/mine', verifyJWT, requireRoles('organizer', 'admin'), asyncHandler(eventCtrl.getMyEvents));
+router.get('/mine', verifyJWT, requireRoles('club_admin', 'organizer', 'admin'), asyncHandler(eventCtrl.getMyEvents));
 router.post(
   '/',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   validate({ body: createEventSchema }),
   asyncHandler(eventCtrl.postEvent)
 );
@@ -39,7 +39,7 @@ router.get('/:id', optionalAuth, asyncHandler(eventCtrl.getEvent));
 router.patch(
   '/:id',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   validate({ body: updateEventSchema }),
   asyncHandler(eventCtrl.patchEvent)
@@ -47,7 +47,7 @@ router.patch(
 router.patch(
   '/:id/status',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   validate({ body: eventStatusSchema }),
   asyncHandler(eventCtrl.patchEventStatus)
@@ -55,14 +55,14 @@ router.patch(
 router.delete(
   '/:id',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(eventCtrl.deleteEvent)
 );
 router.post(
   '/:id/poster',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   posterUpload.single('poster'),
   asyncHandler(eventCtrl.uploadPoster)
@@ -90,14 +90,14 @@ router.post(
 router.get(
   '/:eventId/registrations',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(regCtrl.getEventRegs)
 );
 router.get(
   '/:eventId/waitlist',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(regCtrl.getWaitlist)
 );
@@ -193,28 +193,28 @@ router.post(
 router.get(
   '/:eventId/analytics',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(opsCtrl.getEventStats)
 );
 router.get(
   '/:eventId/export/registrations.csv',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(opsCtrl.downloadRegsCsv)
 );
 router.get(
   '/:eventId/export/attendance.csv',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(opsCtrl.downloadAttendanceCsv)
 );
 router.get(
   '/:eventId/export/results.csv',
   verifyJWT,
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   loadAndAuthorizeEventOwner,
   asyncHandler(opsCtrl.downloadResultsCsv)
 );

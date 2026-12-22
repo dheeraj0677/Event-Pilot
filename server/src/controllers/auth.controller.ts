@@ -4,6 +4,7 @@ import { REFRESH_COOKIE_NAME } from '../middleware/auth';
 import { issueCsrfCookie } from '../middleware/csrf';
 import {
   authenticateUser,
+  authenticateWithGoogle,
   clearSessionCookies,
   hashPassword,
   issueSession,
@@ -32,6 +33,16 @@ export async function register(req: Request, res: Response) {
 
 export async function login(req: Request, res: Response) {
   const user = await authenticateUser(req.body.email, req.body.password, {
+    ip: req.ip,
+    userAgent: req.headers['user-agent'],
+  });
+  const { csrfToken } = await issueSession(res, user, req.headers['user-agent']);
+  sendSuccess(res, { user: user.toJSON(), csrfToken });
+}
+
+export async function googleLogin(req: Request, res: Response) {
+  const portal = req.body.portal === 'club' ? 'club' : 'student';
+  const user = await authenticateWithGoogle(req.body.idToken, portal, {
     ip: req.ip,
     userAgent: req.headers['user-agent'],
   });
@@ -83,7 +94,9 @@ export async function updateMe(req: Request, res: Response) {
 
 export async function changePassword(req: Request, res: Response) {
   const user = await User.findById(req.user!._id).select('+passwordHash');
-  if (!user) throw new UnauthorizedError();
+  if (!user || !user.passwordHash) {
+    throw new BadRequestError('Password login is not enabled on this account yet.', 'INVALID_CURRENT_PASSWORD');
+  }
   const ok = await verifyPassword(req.body.currentPassword, user.passwordHash);
   if (!ok) {
     throw new BadRequestError('Current password is incorrect.', 'INVALID_CURRENT_PASSWORD');

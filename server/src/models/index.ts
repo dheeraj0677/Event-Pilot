@@ -1,4 +1,5 @@
-export { User, type IUser, type UserRole, type UserStatus } from './User';
+export { User, type IUser, type UserRole, type UserStatus, type AuthProvider } from './User';
+export { Club, type IClub, type ClubStatus } from './Club';
 export { RefreshToken, type IRefreshToken } from './RefreshToken';
 export { Category, type ICategory } from './Category';
 export {
@@ -9,6 +10,9 @@ export {
   type CapacityUnit,
   type EvaluationType,
   type WaitlistPolicy,
+  type IFormField,
+  type FormFieldType,
+  type IEventAnnouncement,
 } from './Event';
 export { Team, type ITeam, type TeamStatus } from './Team';
 export { TeamMember, type ITeamMember } from './TeamMember';

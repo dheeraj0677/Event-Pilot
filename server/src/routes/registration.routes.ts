@@ -30,13 +30,13 @@ waitlistRouter.post('/:entryId/accept', requireRoles('student'), asyncHandler(re
 waitlistRouter.post('/:entryId/decline', requireRoles('student'), asyncHandler(regCtrl.postDeclineOffer));
 waitlistRouter.post(
   '/:entryId/promote',
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   validate({ body: reasonSchema }),
   asyncHandler(regCtrl.postOverridePromote)
 );
 waitlistRouter.post(
   '/:entryId/bypass',
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   validate({ body: reasonSchema }),
   asyncHandler(regCtrl.postOverrideBypass)
 );

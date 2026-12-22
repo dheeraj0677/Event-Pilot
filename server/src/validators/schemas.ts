@@ -117,6 +117,7 @@ export const joinTeamSchema = z.object({
 export const registerEventSchema = z.object({
   teamId: objectId.optional(),
   notes: z.string().trim().max(400).optional(),
+  formResponses: z.record(z.unknown()).optional(),
 });
 
 export const reasonSchema = z.object({

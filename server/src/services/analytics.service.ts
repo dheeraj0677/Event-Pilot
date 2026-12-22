@@ -183,11 +183,12 @@ export async function getOrganizerAnalytics(organizerId: mongoose.Types.ObjectId
   };
 }
 
-export async function getEventAnalytics(eventId: string, actor: { _id: mongoose.Types.ObjectId; role: string }) {
+export async function getEventAnalytics(eventId: string, actor: { _id: mongoose.Types.ObjectId; role: string; clubId?: mongoose.Types.ObjectId | null }) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
-  if (actor.role !== 'admin' && !event.organizerId.equals(actor._id)) {
-    throw new ForbiddenError('You can only view analytics for your own events.');
+  const isClubOwner = actor.role === 'club_admin' && event.clubId && actor.clubId && event.clubId.equals(actor.clubId);
+  if (actor.role !== 'admin' && !isClubOwner && !event.organizerId.equals(actor._id)) {
+    throw new ForbiddenError('You can only view analytics for your own club events.');
   }
 
   const [regByStatus, waitlistStats, attendanceCount, volunteers, evalStats, trends] = await Promise.all([

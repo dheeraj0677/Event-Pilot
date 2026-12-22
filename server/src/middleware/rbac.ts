@@ -33,10 +33,21 @@ export async function loadAndAuthorizeEventOwner(
     if (req.user.role === 'admin') {
       return next();
     }
-    if (req.user.role === 'organizer' && event.organizerId.equals(req.user._id)) {
+    if (
+      req.user.role === 'club_admin' &&
+      event.clubId &&
+      req.user.clubId &&
+      event.clubId.equals(req.user.clubId)
+    ) {
       return next();
     }
-    throw new ForbiddenError('You can only manage events owned by your account');
+    if (
+      (req.user.role === 'organizer' || req.user.role === 'club_admin') &&
+      event.organizerId.equals(req.user._id)
+    ) {
+      return next();
+    }
+    throw new ForbiddenError('You can only manage events owned by your club.');
   } catch (err) {
     next(err);
   }

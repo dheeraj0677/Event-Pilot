@@ -347,7 +347,7 @@ export function TeamsPage() {
                 </div>
                 <div className="space-y-1.5">
                   {t.members?.map((m) => (
-                    <div key={m._id} className="flex items-center justify-between text-xs py-1 border-b border-white/[0.08] last:border-0">
+                    <div key={m._id} className="flex items-center justify-between text-xs py-1 border-b border-[#E6E0D6] last:border-0">
                       <span className="font-medium text-slate-800">{m.userId?.name}</span>
                       <span className="text-slate-500">{m.memberRole === 'leader' ? 'Leader' : m.userId?.rollNumber || 'Member'}</span>
                     </div>

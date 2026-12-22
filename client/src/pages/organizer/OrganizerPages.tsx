@@ -374,7 +374,7 @@ export function EventFormPage() {
       }
 
       toast.success(isEdit ? 'Event updated!' : 'Draft event created!');
-      navigate(`/organizer/events/${savedId}`);
+      navigate(`/club/events/${savedId}`);
     } catch (err) {
       toast.error(getApiErrorMessage(err));
     } finally {
@@ -523,7 +523,7 @@ export function EventFormPage() {
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.08]">
-            <Button type="button" variant="outline" onClick={() => navigate('/organizer/events')}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={() => navigate('/club/events')}>Cancel</Button>
             <Button type="submit" loading={saving}>{isEdit ? 'Save Changes' : 'Create Draft Event'}</Button>
           </div>
         </form>

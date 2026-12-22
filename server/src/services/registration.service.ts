@@ -10,6 +10,7 @@ import {
 } from '../models';
 import { generateRegistrationCode } from '../utils/crypto';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../utils/errors';
+import { validateAndNormalizeFormResponses } from '../utils/formValidator';
 import { buildPaginationMeta, parsePagination } from '../utils/pagination';
 import { withTransaction } from '../utils/transaction';
 import { recordAudit } from './audit.service';
@@ -24,7 +25,7 @@ import {
 
 export async function registerForEvent(
   eventId: string,
-  input: { teamId?: string; notes?: string },
+  input: { teamId?: string; notes?: string; formResponses?: Record<string, unknown> },
   actor: IUser
 ) {
   // Ensure stale offers release capacity before computing seat availability
@@ -134,6 +135,11 @@ export async function registerForEvent(
       }
     }
 
+    const formResponses = validateAndNormalizeFormResponses(
+      event.registrationFormFields || [],
+      input.formResponses
+    );
+
     const registrationCode = generateRegistrationCode(event.title.slice(0, 2) + '27');
 
     if (claimedConfirmed) {
@@ -147,6 +153,7 @@ export async function registerForEvent(
             participationType: event.participationType,
             seatCount,
             status: 'confirmed',
+            formResponses,
             confirmedAt: now,
             notes: input.notes?.trim() || '',
           },
@@ -223,6 +230,7 @@ export async function registerForEvent(
           participationType: event.participationType,
           seatCount,
           status: 'waitlisted',
+          formResponses,
           notes: input.notes?.trim() || '',
         },
       ],

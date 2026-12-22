@@ -9,48 +9,58 @@ export function PublicLayout() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#11100E] text-[#F4EEE2] print-grain">
-      <header className="sticky top-0 z-40 bg-[#11100E]/95 backdrop-blur border-b-[1.5px] border-[#2E2A24]">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#1F2421]">
+      <header className="sticky top-0 z-40 bg-[#F7F5F0]/92 backdrop-blur-md border-b border-[#DFDDD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" aria-label="EventPilot Home">
-            <BrandMark light />
+            <BrandMark />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-widest text-[#B5AB9A]">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525651]">
             <Link
               to="/events"
-              className={`py-1 border-b-2 transition ${
+              className={`py-1 transition border-b-2 ${
                 location.pathname.startsWith('/events')
-                  ? 'border-[#D9381E] text-[#F4EEE2]'
-                  : 'border-transparent hover:text-[#E6A91A]'
+                  ? 'border-[#163A2F] text-[#163A2F] font-semibold'
+                  : 'border-transparent hover:text-[#163A2F]'
               }`}
             >
-              Events
+              Campus Events
+            </Link>
+            <Link
+              to="/clubs"
+              className={`py-1 transition border-b-2 ${
+                location.pathname.startsWith('/clubs')
+                  ? 'border-[#163A2F] text-[#163A2F] font-semibold'
+                  : 'border-transparent hover:text-[#163A2F]'
+              }`}
+            >
+              Clubs
             </Link>
             <Link
               to="/verify"
-              className={`py-1 border-b-2 transition ${
+              className={`py-1 transition border-b-2 ${
                 location.pathname.startsWith('/verify')
-                  ? 'border-[#D9381E] text-[#F4EEE2]'
-                  : 'border-transparent hover:text-[#E6A91A]'
+                  ? 'border-[#163A2F] text-[#163A2F] font-semibold'
+                  : 'border-transparent hover:text-[#163A2F]'
               }`}
             >
-              Verify Pass
+              Verify Certificate
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {user ? (
               <Link to={getDashboardPathForRole(user.role)}>
-                <Button size="sm" variant="secondary">Dashboard</Button>
+                <Button size="sm">Open Dashboard</Button>
               </Link>
             ) : (
               <>
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">Sign In</Button>
+                <Link to="/login/club">
+                  <Button variant="ghost" size="sm">Club Login</Button>
                 </Link>
-                <Link to="/register">
-                  <Button size="sm">Register</Button>
+                <Link to="/login">
+                  <Button size="sm">Student Login</Button>
                 </Link>
               </>
             )}
@@ -62,26 +72,26 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t-2 border-[#2E2A24] bg-[#0B0A08] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-10">
+      <footer className="border-t border-[#DFDDD3] bg-[#FFFFFF] py-12 mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-8">
           <div>
-            <BrandMark light />
-            <p className="text-xs text-[#8A8072] mt-4 max-w-xs leading-relaxed">
-              Built for packed campus auditoriums, tight check-in desks, fair waitlists, and transparent judging.
+            <BrandMark />
+            <p className="text-xs text-[#686B64] mt-3 max-w-xs leading-relaxed">
+              The shared campus event bulletin for VIT-AP University — every club event, poster, registration form, and announcement in one place.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-12 font-mono text-xs text-[#B5AB9A]">
-            <div className="space-y-2.5">
-              <div className="text-[#E6A91A] uppercase tracking-widest font-bold text-[10px]">Navigate</div>
-              <Link to="/events" className="block hover:text-white transition">All Events</Link>
-              <Link to="/verify" className="block hover:text-white transition">Verify Certificate</Link>
-              <Link to="/login" className="block hover:text-white transition">Staff &amp; Student Login</Link>
+          <div className="grid grid-cols-2 gap-10 text-xs text-[#525651]">
+            <div className="space-y-2">
+              <div className="font-semibold text-[#163A2F] uppercase tracking-wider text-[11px]">Explore</div>
+              <Link to="/events" className="block hover:text-[#163A2F]">All Events</Link>
+              <Link to="/clubs" className="block hover:text-[#163A2F]">Clubs Directory</Link>
+              <Link to="/verify" className="block hover:text-[#163A2F]">Verify Certificate</Link>
             </div>
-            <div className="space-y-2.5">
-              <div className="text-[#E6A91A] uppercase tracking-widest font-bold text-[10px]">Team</div>
-              <div>Gopi Setty Lakshmi Dheeraj</div>
-              <div>Posina Susrusha</div>
-              <div>Manepalli Naga Varshitha</div>
+            <div className="space-y-2">
+              <div className="font-semibold text-[#163A2F] uppercase tracking-wider text-[11px]">Portals</div>
+              <Link to="/login" className="block hover:text-[#163A2F]">Student Login</Link>
+              <Link to="/login/club" className="block hover:text-[#163A2F]">Club Admin Login</Link>
+              <Link to="/register" className="block hover:text-[#163A2F]">Student Sign Up</Link>
             </div>
           </div>
         </div>

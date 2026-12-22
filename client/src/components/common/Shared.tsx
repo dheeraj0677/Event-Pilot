@@ -4,18 +4,30 @@ import { getDashboardPathForRole, useAuth } from '../../context/AuthContext';
 import { UserRole } from '../../types';
 import { Button, Modal, PageSkeleton } from '../ui';
 
-export function BrandMark({ light = true }: { light?: boolean }) {
+export function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
-      <div className="h-9 w-9 bg-[#D9381E] border-[1.5px] border-[#0B0A08] text-[#FAF6EE] flex items-center justify-center font-poster text-lg leading-none shadow-[2px_2px_0_0_#E6A91A]">
-        EP
+      <div
+        className={`h-8 w-8 rounded-lg flex items-center justify-center font-display font-bold text-sm leading-none ${
+          light ? 'bg-[#E8EFEA] text-[#163A2F]' : 'bg-[#163A2F] text-[#F7F5F0]'
+        }`}
+      >
+        E
       </div>
       <div className="leading-none">
-        <div className={`font-poster text-lg tracking-wide ${light ? 'text-[#F4EEE2]' : 'text-[#11100E]'}`}>
-          EVENTPILOT
+        <div
+          className={`font-display font-semibold text-[17px] tracking-tight ${
+            light ? 'text-white' : 'text-[#163A2F]'
+          }`}
+        >
+          EventPilot
         </div>
-        <div className={`font-mono text-[9px] font-semibold tracking-[0.2em] uppercase ${light ? 'text-[#E6A91A]' : 'text-[#595247]'}`}>
-          Live Campus Desk
+        <div
+          className={`text-[10px] font-medium tracking-wider uppercase mt-0.5 ${
+            light ? 'text-[#BDD0C4]' : 'text-[#686B64]'
+          }`}
+        >
+          VIT-AP Campus
         </div>
       </div>
     </div>
@@ -26,9 +38,9 @@ export function DemoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
       title="Sample demonstration data"
-      className="inline-flex items-center rounded-sm bg-[#E6A91A] text-[#11100E] border border-[#0B0A08] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap"
+      className="inline-flex items-center rounded-full bg-[#FBF6EB] text-[#85580D] border border-[#E8D09E] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide whitespace-nowrap"
     >
-      {compact ? 'SAMPLE' : 'SAMPLE DATA'}
+      {compact ? 'Sample' : 'Sample Data'}
     </span>
   );
 }
@@ -83,7 +95,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-[#D4C5A8] mb-6">{message}</p>
+      <p className="text-sm text-[#3D423E] mb-6">{message}</p>
       <div className="flex justify-end gap-2">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           Cancel

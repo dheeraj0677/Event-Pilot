@@ -2,13 +2,16 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import { Response } from 'express';
+import { OAuth2Client } from 'google-auth-library';
 import { env } from '../config/env';
-import { IUser, Judge, RefreshToken, User, Volunteer } from '../models';
+import { Club, IUser, Judge, RefreshToken, User, Volunteer } from '../models';
 import { ACCESS_COOKIE_NAME, REFRESH_COOKIE_NAME } from '../middleware/auth';
 import { issueCsrfCookie } from '../middleware/csrf';
 import { generateRandomHex, sha256 } from '../utils/crypto';
-import { ConflictError, UnauthorizedError } from '../utils/errors';
+import { BadRequestError, ConflictError, ForbiddenError, UnauthorizedError } from '../utils/errors';
 import { recordAudit } from './audit.service';
+
+const googleClient = new OAuth2Client();
 
 const BCRYPT_ROUNDS = env.NODE_ENV === 'test' ? 6 : 12;
 
@@ -140,8 +143,8 @@ export async function authenticateUser(
 ): Promise<IUser> {
   const email = emailRaw.toLowerCase().trim();
   const user = await User.findOne({ email }).select('+passwordHash');
-  if (!user) {
-    throw new UnauthorizedError('Invalid email or password.', 'INVALID_CREDENTIALS');
+  if (!user || !user.passwordHash) {
+    throw new UnauthorizedError('Invalid email or password. If you signed up with Google, use Google Sign-In.', 'INVALID_CREDENTIALS');
   }
   const ok = await verifyPassword(password, user.passwordHash);
   if (!ok) {
@@ -164,6 +167,125 @@ export async function authenticateUser(
   });
 
   return user;
+}
+
+export async function authenticateWithGoogle(
+  idToken: string,
+  portal: 'student' | 'club',
+  meta: { ip?: string; userAgent?: string }
+): Promise<IUser> {
+  if (!env.GOOGLE_CLIENT_ID) {
+    throw new BadRequestError(
+      'Google Sign-In is not configured on this server yet. Please set GOOGLE_CLIENT_ID or sign in with email and password.',
+      'GOOGLE_NOT_CONFIGURED'
+    );
+  }
+
+  let payload;
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken,
+      audience: env.GOOGLE_CLIENT_ID,
+    });
+    payload = ticket.getPayload();
+  } catch {
+    throw new UnauthorizedError('Invalid or expired Google Sign-In token.', 'GOOGLE_TOKEN_INVALID');
+  }
+
+  if (!payload || !payload.email || !payload.sub) {
+    throw new UnauthorizedError('Google account did not return a valid email identity.', 'GOOGLE_TOKEN_INVALID');
+  }
+  if (!payload.email_verified) {
+    throw new UnauthorizedError('Your Google email address must be verified.', 'GOOGLE_EMAIL_UNVERIFIED');
+  }
+
+  const email = payload.email.toLowerCase().trim();
+
+  if (portal === 'club') {
+    // Strict security: Google login on the Club portal ONLY works for pre-approved official club emails
+    const clubUser = await User.findOne({ email, role: { $in: ['club_admin', 'admin'] } });
+    if (!clubUser) {
+      throw new ForbiddenError(
+        'This Google account is not an approved official club email. Contact the Campus Admin to register your club.',
+        'CLUB_NOT_AUTHORIZED'
+      );
+    }
+    if (clubUser.status !== 'active') {
+      throw new ForbiddenError('This club account is currently suspended or pending approval.', 'ACCOUNT_INACTIVE');
+    }
+    if (clubUser.role === 'club_admin' && clubUser.clubId) {
+      const club = await Club.findById(clubUser.clubId).select('status');
+      if (!club || club.status !== 'active') {
+        throw new ForbiddenError('Your club is currently suspended or pending approval.', 'CLUB_INACTIVE');
+      }
+    }
+    if (!clubUser.googleSub) {
+      clubUser.googleSub = payload.sub;
+      clubUser.authProvider = clubUser.authProvider === 'local' ? 'both' : clubUser.authProvider;
+    }
+    clubUser.lastLoginAt = new Date();
+    await clubUser.save();
+
+    await recordAudit({
+      actorId: clubUser._id,
+      actorRole: clubUser.role,
+      action: 'auth.google_club_login',
+      entityType: 'User',
+      entityId: clubUser._id,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+    });
+    return clubUser;
+  }
+
+  // Student portal
+  let student = await User.findOne({ $or: [{ googleSub: payload.sub }, { email }] });
+  if (student) {
+    if (student.role === 'club_admin' || student.role === 'admin') {
+      throw new ForbiddenError('Please sign in through the Club / Admin portal.', 'WRONG_PORTAL');
+    }
+    if (student.status !== 'active') {
+      throw new UnauthorizedError('Your account has been suspended or deactivated.', 'ACCOUNT_INACTIVE');
+    }
+    if (!student.googleSub) {
+      student.googleSub = payload.sub;
+      student.authProvider = student.authProvider === 'local' ? 'both' : student.authProvider;
+    }
+    student.lastLoginAt = new Date();
+    await student.save();
+  } else {
+    const allowedDomains = env.ALLOWED_STUDENT_EMAIL_DOMAINS.split(',')
+      .map((d) => d.trim().toLowerCase())
+      .filter(Boolean);
+    const domain = email.split('@')[1] || '';
+    if (allowedDomains.length > 0 && !allowedDomains.includes(domain)) {
+      throw new ForbiddenError(
+        `Please sign in with an allowed campus email (${allowedDomains.join(', ')}).`,
+        'DOMAIN_NOT_ALLOWED'
+      );
+    }
+    student = await User.create({
+      name: (payload.name || email.split('@')[0]).slice(0, 100),
+      email,
+      role: 'student',
+      authProvider: 'google',
+      googleSub: payload.sub,
+      status: 'active',
+      lastLoginAt: new Date(),
+    });
+  }
+
+  await recordAudit({
+    actorId: student._id,
+    actorRole: student.role,
+    action: 'auth.google_student_login',
+    entityType: 'User',
+    entityId: student._id,
+    ip: meta.ip,
+    userAgent: meta.userAgent,
+  });
+
+  return student;
 }
 
 export async function rotateRefreshToken(

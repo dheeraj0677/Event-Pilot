@@ -196,7 +196,7 @@ export function AdminUsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
+              <thead className="bg-[#F2EFE9] border-b border-[#E6E0D6] text-[11px] uppercase tracking-wider text-[#5C6661]">
                 <tr>
                   <th className="py-3 px-4 text-left">User</th>
                   <th className="py-3 px-4 text-left">Role</th>
@@ -289,7 +289,7 @@ export function AdminEventsPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
+            <thead className="bg-[#F2EFE9] border-b border-[#E6E0D6] text-[11px] uppercase tracking-wider text-[#5C6661]">
               <tr>
                 <th className="py-3 px-4 text-left">Event</th>
                 <th className="py-3 px-4 text-left">Organizer</th>
@@ -439,7 +439,7 @@ export function AdminAuditLogsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400">
+              <thead className="bg-[#F2EFE9] border-b border-[#E6E0D6] text-[11px] uppercase tracking-wider text-[#5C6661]">
                 <tr>
                   <th className="py-3 px-4 text-left">Timestamp</th>
                   <th className="py-3 px-4 text-left">Action</th>

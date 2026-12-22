@@ -15,6 +15,13 @@ export const ACTIVE_REGISTRATION_STATUSES: RegistrationStatus[] = [
   'attended',
 ];
 
+export interface IFormResponseItem {
+  fieldId: string;
+  label: string;
+  type: string;
+  value: string | number | boolean | string[];
+}
+
 export interface IRegistration extends Document {
   _id: mongoose.Types.ObjectId;
   registrationCode: string;
@@ -24,6 +31,7 @@ export interface IRegistration extends Document {
   participationType: 'individual' | 'team';
   seatCount: number;
   status: RegistrationStatus;
+  formResponses: IFormResponseItem[];
   confirmedAt?: Date | null;
   cancelledAt?: Date | null;
   cancelReason?: string;
@@ -33,6 +41,16 @@ export interface IRegistration extends Document {
   createdAt: Date;
   updatedAt: Date;
 }
+
+const formResponseSchema = new Schema<IFormResponseItem>(
+  {
+    fieldId: { type: String, required: true },
+    label: { type: String, required: true },
+    type: { type: String, required: true },
+    value: { type: Schema.Types.Mixed, required: true },
+  },
+  { _id: false }
+);
 
 const registrationSchema = new Schema<IRegistration>(
   {
@@ -52,6 +70,7 @@ const registrationSchema = new Schema<IRegistration>(
       required: true,
       default: 'pending',
     },
+    formResponses: { type: [formResponseSchema], default: [] },
     confirmedAt: { type: Date, default: null },
     cancelledAt: { type: Date, default: null },
     cancelReason: { type: String, trim: true, maxlength: 400, default: '' },

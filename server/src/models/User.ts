@@ -1,14 +1,20 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
-export type UserRole = 'admin' | 'organizer' | 'student' | 'judge' | 'volunteer';
+export type UserRole = 'admin' | 'club_admin' | 'organizer' | 'student' | 'judge' | 'volunteer';
 export type UserStatus = 'active' | 'suspended' | 'deactivated';
+export type AuthProvider = 'local' | 'google' | 'both';
 
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
   role: UserRole;
+  clubId?: mongoose.Types.ObjectId | null;
+  authProvider: AuthProvider;
+  googleSub?: string;
+  savedEventIds: mongoose.Types.ObjectId[];
+  followedClubIds: mongoose.Types.ObjectId[];
   department?: string;
   rollNumber?: string;
   phone?: string;
@@ -31,13 +37,23 @@ const userSchema = new Schema<IUser>(
       trim: true,
       maxlength: 160,
     },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: { type: String, select: false, default: '' },
     role: {
       type: String,
-      enum: ['admin', 'organizer', 'student', 'judge', 'volunteer'],
+      enum: ['admin', 'club_admin', 'organizer', 'student', 'judge', 'volunteer'],
       default: 'student',
       required: true,
     },
+    clubId: { type: Schema.Types.ObjectId, ref: 'Club', default: null },
+    authProvider: {
+      type: String,
+      enum: ['local', 'google', 'both'],
+      default: 'local',
+      required: true,
+    },
+    googleSub: { type: String, trim: true },
+    savedEventIds: [{ type: Schema.Types.ObjectId, ref: 'Event' }],
+    followedClubIds: [{ type: Schema.Types.ObjectId, ref: 'Club' }],
     department: { type: String, trim: true, maxlength: 100, default: '' },
     rollNumber: { type: String, trim: true, uppercase: true, maxlength: 30 },
     phone: { type: String, trim: true, maxlength: 20, default: '' },
@@ -64,11 +80,19 @@ const userSchema = new Schema<IUser>(
 );
 
 userSchema.index({ role: 1, status: 1 });
+userSchema.index({ clubId: 1 });
 userSchema.index(
   { rollNumber: 1 },
   {
     unique: true,
     partialFilterExpression: { rollNumber: { $type: 'string', $gt: '' } },
+  }
+);
+userSchema.index(
+  { googleSub: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { googleSub: { $type: 'string', $gt: '' } },
   }
 );
 

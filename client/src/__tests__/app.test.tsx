@@ -35,7 +35,7 @@ describe('EventPilot UI components & pages', () => {
     );
     expect(screen.getByText('Registration Open')).toBeInTheDocument();
     expect(screen.getByText('Waitlisted')).toBeInTheDocument();
-    expect(screen.getByText('SAMPLE DATA')).toBeInTheDocument();
+    expect(screen.getByText('Sample Data')).toBeInTheDocument();
   });
 
   it('renders StatCard, EmptyState, and ErrorState', () => {
@@ -61,8 +61,8 @@ describe('EventPilot UI components & pages', () => {
       </AuthProvider>
     );
     await waitFor(() => expect(screen.getByText('Sign in to EventPilot')).toBeInTheDocument());
-    await user.click(screen.getByText('Organizer 1'));
-    expect(screen.getByPlaceholderText('you@vitap.ac.in')).toHaveValue('organizer1@eventpilot.demo');
+    await user.click(screen.getByText('Student #1 (Registered)'));
+    expect(screen.getByPlaceholderText('you@vitapstudent.ac.in')).toHaveValue('student1@eventpilot.demo');
   });
 
   it('displays unresolved tie notice and joint rank badge on leaderboard', async () => {

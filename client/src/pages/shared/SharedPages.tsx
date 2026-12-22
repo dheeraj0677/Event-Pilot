@@ -158,7 +158,7 @@ export function ProfilePage() {
       <PageHeader title="Account Profile" subtitle={`Signed in as ${humanizeStatus(user?.role || '')}`} />
 
       <Card className="p-6">
-        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/[0.08]">
+        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#E6E0D6]">
           <div className="h-10 w-10 rounded-full bg-navy-900 text-white flex items-center justify-center">
             <UserIcon className="h-5 w-5" />
           </div>

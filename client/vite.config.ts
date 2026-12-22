@@ -19,7 +19,6 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom', 'axios'],
           charts: ['chart.js', 'react-chartjs-2'],
-          scanner: ['html5-qrcode'],
         },
       },
     },

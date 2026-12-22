@@ -1,11 +1,71 @@
-export type UserRole = 'admin' | 'organizer' | 'student' | 'judge' | 'volunteer';
+export type UserRole = 'admin' | 'club_admin' | 'organizer' | 'student' | 'judge' | 'volunteer';
 export type UserStatus = 'active' | 'suspended' | 'deactivated';
+
+export interface Club {
+  _id: string;
+  name: string;
+  slug: string;
+  tagline: string;
+  description: string;
+  categoryId?: Category | string | null;
+  logoEndpoint?: string | null;
+  logoUrl?: string;
+  officialEmail: string;
+  instagramHandle?: string;
+  websiteUrl?: string;
+  verified: boolean;
+  status: 'active' | 'pending' | 'suspended';
+  followersCount: number;
+  totalEvents?: number;
+  upcomingEvents?: number;
+  isDemoData?: boolean;
+}
+
+export type FormFieldType =
+  | 'text'
+  | 'textarea'
+  | 'email'
+  | 'phone'
+  | 'number'
+  | 'select'
+  | 'radio'
+  | 'checkbox'
+  | 'boolean';
+
+export interface FormField {
+  id: string;
+  type: FormFieldType;
+  label: string;
+  placeholder?: string;
+  helperText?: string;
+  required: boolean;
+  options: string[];
+  displayOrder: number;
+}
+
+export interface FormResponseItem {
+  fieldId: string;
+  label: string;
+  type: string;
+  value: string | number | boolean | string[];
+}
+
+export interface EventAnnouncement {
+  _id?: string;
+  title: string;
+  body: string;
+  createdAt: string;
+}
 
 export interface User {
   _id: string;
   name: string;
   email: string;
   role: UserRole;
+  clubId?: string | null;
+  authProvider?: 'local' | 'google' | 'both';
+  savedEventIds?: string[];
+  followedClubIds?: string[];
   department?: string;
   rollNumber?: string;
   phone?: string;
@@ -40,7 +100,10 @@ export interface EventItem {
   slug: string;
   description: string;
   categoryId: Category | string;
+  clubId?: Club | string | null;
   organizerId: Pick<User, '_id' | 'name' | 'email' | 'department'> | string;
+  registrationFormFields?: FormField[];
+  announcements?: EventAnnouncement[];
   posterFileId?: string | null;
   posterUrl?: string;
   posterEndpoint?: string | null;
@@ -103,6 +166,7 @@ export interface Registration {
   participationType: 'individual' | 'team';
   seatCount: number;
   status: 'pending' | 'confirmed' | 'waitlisted' | 'cancelled' | 'attended' | 'absent';
+  formResponses?: FormResponseItem[];
   confirmedAt?: string | null;
   cancelledAt?: string | null;
   cancelReason?: string;

@@ -18,7 +18,8 @@ async function assertScannerAuthorization(eventId: string, actor: IUser) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
   if (actor.role === 'admin') return event;
-  if (actor.role === 'organizer' && event.organizerId.equals(actor._id)) return event;
+  if (actor.role === 'club_admin' && event.clubId && actor.clubId && event.clubId.equals(actor.clubId)) return event;
+  if ((actor.role === 'organizer' || actor.role === 'club_admin') && event.organizerId.equals(actor._id)) return event;
   if (actor.role === 'volunteer') {
     const assignment = await VolunteerAssignment.findOne({
       eventId: event._id,

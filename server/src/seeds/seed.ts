@@ -4,6 +4,7 @@ import {
   AttendanceRecord,
   AuditLog,
   Category,
+  Club,
   Evaluation,
   EvaluationCriterion,
   Event,
@@ -50,6 +51,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
       AttendanceRecord.deleteMany({}),
       AuditLog.deleteMany({}),
       Category.deleteMany({}),
+      Club.deleteMany({}),
       Evaluation.deleteMany({}),
       EvaluationCriterion.deleteMany({}),
       Event.deleteMany({}),
@@ -230,14 +232,95 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     { name: 'Robotics & IoT', slug: 'robotics-iot', description: 'Hardware prototypes, autonomous bots, and embedded systems.', colorToken: 'slate', isActive: true, isDemoData: true },
   ]);
 
-  // 4. Six Events covering EVERY lifecycle status
+  // 4. Six Events covering EVERY lifecycle status (+ Club ownership & Custom Forms)
+  const [clubGDG, clubCodeCraft, clubRobotics, clubShutter] = await Club.insertMany([
+    {
+      name: 'CodeCraft Club',
+      slug: 'codecraft-club',
+      tagline: 'Competitive coding, systems nights & engineering showcases.',
+      description: 'VIT-AP’s student-run programming collective hosting CodeVerse, HackSprint, and weekly problem-solving labs.',
+      categoryId: catContest._id,
+      officialEmail: 'codecraft@vitap.demo',
+      instagramHandle: 'codecraft_vitap',
+      verified: true,
+      status: 'active',
+      followersCount: 142,
+      adminUserIds: [organizer1._id],
+      isDemoData: true,
+    },
+    {
+      name: 'Google Developer Group VIT-AP',
+      slug: 'gdg-vitap',
+      tagline: 'Cloud, AI/ML study jams, and hands-on developer workshops.',
+      description: 'Community-led chapter bringing cloud-native labs, TensorFlow/Gemini demos, and career sessions to campus.',
+      categoryId: catWorkshop._id,
+      officialEmail: 'gdg@vitap.demo',
+      instagramHandle: 'gdg_vitap',
+      verified: true,
+      status: 'active',
+      followersCount: 215,
+      adminUserIds: [organizer2._id],
+      isDemoData: true,
+    },
+    {
+      name: 'Robotics & Makers Society',
+      slug: 'robotics-makers',
+      tagline: 'Autonomous bots, drones, and hardware prototyping.',
+      description: 'Open makerspace club building competition rovers, embedded controllers, and IoT campus pilots.',
+      categoryId: catRobotics._id,
+      officialEmail: 'robotics@vitap.demo',
+      instagramHandle: 'robotics_vitap',
+      verified: true,
+      status: 'active',
+      followersCount: 89,
+      adminUserIds: [organizer2._id],
+      isDemoData: true,
+    },
+    {
+      name: 'Shutter & Lens Club',
+      slug: 'shutter-lens',
+      tagline: 'Campus photography, design sprints, and visual storytelling.',
+      description: 'Capturing university life and hosting UI/visual design bootcamps throughout the semester.',
+      categoryId: catDesign._id,
+      officialEmail: 'shutter@vitap.demo',
+      instagramHandle: 'shutterlens_vitap',
+      verified: true,
+      status: 'active',
+      followersCount: 118,
+      adminUserIds: [organizer2._id],
+      isDemoData: true,
+    },
+  ]);
+
+  organizer1.role = 'club_admin';
+  organizer1.clubId = clubCodeCraft._id;
+  organizer1.authProvider = 'both';
+  await organizer1.save();
+
+  organizer2.role = 'club_admin';
+  organizer2.clubId = clubGDG._id;
+  organizer2.authProvider = 'both';
+  await organizer2.save();
+
   const codeVerse = await Event.create({
     title: 'CodeVerse 2027',
     slug: 'codeverse-2027',
     description:
       'VIT-AP University’s flagship competitive engineering & rapid build showcase. Compete across algorithmic design, full-stack architecture, live pitch clarity, and engineering execution. Includes automated smart waitlist allocation, encrypted QR pass check-ins, and rubric-driven multi-judge evaluation.',
     categoryId: catContest._id,
+    clubId: clubCodeCraft._id,
     organizerId: organizer1._id,
+    registrationFormFields: [
+      { id: 'track', type: 'select', label: 'Preferred Track', required: true, options: ['Algorithms', 'Full-Stack Build', 'Systems Design'], displayOrder: 0 },
+      { id: 'github', type: 'text', label: 'GitHub Username', placeholder: 'e.g. dheeraj0677', required: true, options: [], displayOrder: 1 },
+      { id: 'experience', type: 'radio', label: 'Experience Level', required: true, options: ['Beginner', 'Intermediate', 'Advanced'], displayOrder: 2 },
+      { id: 'dietary', type: 'checkbox', label: 'Workshop Preferences', required: false, options: ['Needs Power Socket', 'Bringing Own Laptop', 'First Hackathon'], displayOrder: 3 },
+      { id: 'agree_rules', type: 'boolean', label: 'I agree to the CodeVerse event rules', required: true, options: [], displayOrder: 4 },
+    ],
+    announcements: [
+      { title: 'Check-In Desk Opens at 08:00 AM', body: 'Please keep your EventPilot QR pass ready on your phone along with your college ID card.', createdBy: organizer1._id, createdAt: daysFromNow(-1) },
+      { title: 'Venue Confirmed: CB-G01 Auditorium', body: 'Power strips are arranged in rows A through F for full-stack participants.', createdBy: organizer1._id, createdAt: daysFromNow(-3) },
+    ],
     eventDate: daysFromNow(18),
     startTime: '09:00',
     endTime: '17:30',
@@ -272,7 +355,13 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     description:
       'A 24-hour team hackathon built around smart campus workflows, sustainability, and AI developer tools. Form a team of 2–4 students using invite codes, lock your submission, and pitch to industry mentors. Capacity is tracked by TEAM unit so teams are never split during waitlist promotion.',
     categoryId: catHack._id,
+    clubId: clubCodeCraft._id,
     organizerId: organizer1._id,
+    registrationFormFields: [
+      { id: 'problem_theme', type: 'select', label: 'Problem Statement Theme', required: true, options: ['Smart Campus', 'Sustainability', 'DevTools & AI', 'FinTech'], displayOrder: 0 },
+      { id: 'pitch_summary', type: 'textarea', label: 'Brief Idea Summary', placeholder: 'What problem will your team solve?', required: true, options: [], displayOrder: 1 },
+      { id: 'laptops_count', type: 'number', label: 'Laptops Available in Team', required: true, options: [], displayOrder: 2 },
+    ],
     eventDate: daysFromNow(32),
     startTime: '10:00',
     endTime: '22:00',
@@ -306,6 +395,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     description:
       'Completed showcase highlighting applied machine learning, RAG systems, and edge inference student research prototypes across VIT-AP departments.',
     categoryId: catSummit._id,
+    clubId: clubGDG._id,
     organizerId: organizer2._id,
     eventDate: daysFromNow(-20),
     startTime: '09:30',
@@ -336,6 +426,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     description:
       'Hands-on containerization, CI/CD pipelines, and cloud observability workshop. Registration opens shortly for semester participants.',
     categoryId: catWorkshop._id,
+    clubId: clubGDG._id,
     organizerId: organizer2._id,
     eventDate: daysFromNow(45),
     startTime: '14:00',
@@ -362,6 +453,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     description:
       'Internal draft event for autonomous line-follower and drone navigation demonstrations. Visible only to the owning organizer and platform administrators.',
     categoryId: catRobotics._id,
+    clubId: clubRobotics._id,
     organizerId: organizer2._id,
     eventDate: daysFromNow(60),
     startTime: '10:00',
@@ -386,6 +478,7 @@ export async function seedDemoData(options: { reset?: boolean } = {}): Promise<v
     description:
       'Weekend Figma-to-React component architecture bootcamp. Cancelled due to auditorium maintenance and rescheduled for the following semester.',
     categoryId: catDesign._id,
+    clubId: clubShutter._id,
     organizerId: organizer2._id,
     eventDate: daysFromNow(12),
     startTime: '10:00',

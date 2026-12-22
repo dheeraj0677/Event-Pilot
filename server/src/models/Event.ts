@@ -11,6 +11,35 @@ export type ParticipationType = 'individual' | 'team';
 export type CapacityUnit = 'PARTICIPANT' | 'TEAM';
 export type EvaluationType = 'none' | 'rubric' | 'ranked';
 export type WaitlistPolicy = 'skip_to_fit' | 'strict_fifo';
+export type FormFieldType =
+  | 'text'
+  | 'textarea'
+  | 'email'
+  | 'phone'
+  | 'number'
+  | 'select'
+  | 'radio'
+  | 'checkbox'
+  | 'boolean';
+
+export interface IFormField {
+  id: string;
+  type: FormFieldType;
+  label: string;
+  placeholder?: string;
+  helperText?: string;
+  required: boolean;
+  options: string[];
+  displayOrder: number;
+}
+
+export interface IEventAnnouncement {
+  _id?: mongoose.Types.ObjectId;
+  title: string;
+  body: string;
+  createdBy: mongoose.Types.ObjectId;
+  createdAt: Date;
+}
 
 export interface IEvent extends Document {
   _id: mongoose.Types.ObjectId;
@@ -18,6 +47,7 @@ export interface IEvent extends Document {
   slug: string;
   description: string;
   categoryId: mongoose.Types.ObjectId;
+  clubId?: mongoose.Types.ObjectId | null;
   organizerId: mongoose.Types.ObjectId;
   posterFileId?: mongoose.Types.ObjectId | null;
   posterUrl?: string;
@@ -41,6 +71,8 @@ export interface IEvent extends Document {
   waitlistOfferHours: number;
   waitlistPolicy: WaitlistPolicy;
   tieBreakerCriterionIds: mongoose.Types.ObjectId[];
+  registrationFormFields: IFormField[];
+  announcements: IEventAnnouncement[];
   certificatesEnabled: boolean;
   resultsPublished: boolean;
   resultsPublishedAt?: Date | null;
@@ -52,12 +84,41 @@ export interface IEvent extends Document {
   updatedAt: Date;
 }
 
+const formFieldSchema = new Schema<IFormField>(
+  {
+    id: { type: String, required: true, trim: true, maxlength: 60 },
+    type: {
+      type: String,
+      enum: ['text', 'textarea', 'email', 'phone', 'number', 'select', 'radio', 'checkbox', 'boolean'],
+      required: true,
+    },
+    label: { type: String, required: true, trim: true, maxlength: 140 },
+    placeholder: { type: String, trim: true, maxlength: 160, default: '' },
+    helperText: { type: String, trim: true, maxlength: 240, default: '' },
+    required: { type: Boolean, default: false },
+    options: { type: [String], default: [] },
+    displayOrder: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
+const announcementSchema = new Schema<IEventAnnouncement>(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 140 },
+    body: { type: String, required: true, trim: true, maxlength: 1500 },
+    createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    createdAt: { type: Date, default: Date.now },
+  },
+  { _id: true }
+);
+
 const eventSchema = new Schema<IEvent>(
   {
     title: { type: String, required: true, trim: true, minlength: 3, maxlength: 140 },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     description: { type: String, required: true, trim: true, maxlength: 5000 },
     categoryId: { type: Schema.Types.ObjectId, ref: 'Category', required: true },
+    clubId: { type: Schema.Types.ObjectId, ref: 'Club', default: null },
     organizerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     posterFileId: { type: Schema.Types.ObjectId, default: null },
     posterUrl: { type: String, trim: true, maxlength: 600, default: '' },
@@ -99,6 +160,8 @@ const eventSchema = new Schema<IEvent>(
       default: 'skip_to_fit',
     },
     tieBreakerCriterionIds: [{ type: Schema.Types.ObjectId, ref: 'EvaluationCriterion' }],
+    registrationFormFields: { type: [formFieldSchema], default: [] },
+    announcements: { type: [announcementSchema], default: [] },
     certificatesEnabled: { type: Boolean, default: true },
     resultsPublished: { type: Boolean, default: false },
     resultsPublishedAt: { type: Date, default: null },
@@ -116,6 +179,7 @@ const eventSchema = new Schema<IEvent>(
 );
 
 eventSchema.index({ status: 1, eventDate: 1 });
+eventSchema.index({ clubId: 1, status: 1 });
 eventSchema.index({ organizerId: 1, status: 1 });
 eventSchema.index({ categoryId: 1, status: 1 });
 eventSchema.index({ title: 'text', description: 'text', venue: 'text' });

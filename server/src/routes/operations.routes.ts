@@ -24,13 +24,13 @@ attendanceRouter.use(verifyJWT);
 attendanceRouter.post(
   '/scan',
   scanLimiter,
-  requireRoles('volunteer', 'organizer', 'admin'),
+  requireRoles('volunteer', 'club_admin', 'organizer', 'admin'),
   validate({ body: qrScanSchema }),
   asyncHandler(opsCtrl.postScanQR)
 );
 attendanceRouter.patch(
   '/:recordId/correct',
-  requireRoles('organizer', 'admin'),
+  requireRoles('club_admin', 'organizer', 'admin'),
   validate({ body: attendanceCorrectionSchema }),
   asyncHandler(opsCtrl.patchAttendanceCorrection)
 );
@@ -94,7 +94,7 @@ evaluationsRouter.post(
 );
 
 export const organizerRouter = Router();
-organizerRouter.use(verifyJWT, requireRoles('organizer', 'admin'));
+organizerRouter.use(verifyJWT, requireRoles('club_admin', 'organizer', 'admin'));
 organizerRouter.get('/analytics', asyncHandler(opsCtrl.getOrgStats));
 
 export const notificationsRouter = Router();

@@ -83,6 +83,7 @@ export async function createEvent(input: Record<string, unknown>, actor: IUser) 
     slug,
     description: String(input.description).trim(),
     categoryId: category._id,
+    clubId: actor.clubId || (input.clubId ? new mongoose.Types.ObjectId(String(input.clubId)) : null),
     organizerId: actor._id,
     posterUrl: typeof input.posterUrl === 'string' ? input.posterUrl.trim() : '',
     eventDate,
@@ -124,9 +125,11 @@ export async function listPublicEvents(query: {
   limit?: unknown;
   search?: string;
   category?: string;
+  club?: string;
   status?: string;
   participationType?: string;
   upcoming?: string;
+  timeWindow?: string;
   sort?: string;
 }) {
   const pagination = parsePagination(query, 12, 50);
@@ -154,8 +157,31 @@ export async function listPublicEvents(query: {
       filter.categoryId = cat._id;
     }
   }
-  if (query.upcoming === 'true') {
-    filter.eventDate = { $gte: new Date(new Date().setHours(0, 0, 0, 0)) };
+  if (query.club) {
+    if (mongoose.isValidObjectId(query.club)) {
+      filter.clubId = new mongoose.Types.ObjectId(query.club);
+    } else {
+      const { Club } = await import('../models');
+      const clubDoc = await Club.findOne({ slug: query.club.toLowerCase() });
+      if (!clubDoc) return { items: [], meta: buildPaginationMeta(0, pagination) };
+      filter.clubId = clubDoc._id;
+    }
+  }
+
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const endOfToday = new Date(startOfToday);
+  endOfToday.setHours(23, 59, 59, 999);
+
+  if (query.timeWindow === 'today') {
+    filter.eventDate = { $gte: startOfToday, $lte: endOfToday };
+  } else if (query.timeWindow === 'week') {
+    const endOfWeek = new Date(startOfToday.getTime() + 7 * 86400 * 1000);
+    filter.eventDate = { $gte: startOfToday, $lte: endOfWeek };
+  } else if (query.timeWindow === 'past') {
+    filter.eventDate = { $lt: startOfToday };
+  } else if (query.upcoming === 'true' || query.timeWindow === 'upcoming') {
+    filter.eventDate = { $gte: startOfToday };
     if (!query.status) {
       filter.status = { $in: ['published', 'registration_open', 'full'] };
     }
@@ -180,6 +206,7 @@ export async function listPublicEvents(query: {
       .skip(pagination.skip)
       .limit(pagination.limit)
       .populate('categoryId', 'name slug colorToken')
+      .populate('clubId', 'name slug logoFileId logoUrl verified')
       .populate('organizerId', 'name department'),
     Event.countDocuments(filter),
   ]);
@@ -192,7 +219,12 @@ export async function listPublicEvents(query: {
 
 export async function listManagedEvents(actor: IUser, query: { page?: unknown; limit?: unknown; status?: string; search?: string }) {
   const pagination = parsePagination(query, 20, 100);
-  const filter: Record<string, unknown> = actor.role === 'admin' ? {} : { organizerId: actor._id };
+  const filter: Record<string, unknown> =
+    actor.role === 'admin'
+      ? {}
+      : actor.role === 'club_admin' && actor.clubId
+      ? { clubId: actor.clubId }
+      : { organizerId: actor._id };
   if (query.status && ['draft', 'published', 'registration_open', 'full', 'completed', 'cancelled'].includes(query.status)) {
     filter.status = query.status;
   }
@@ -206,6 +238,7 @@ export async function listManagedEvents(actor: IUser, query: { page?: unknown; l
       .skip(pagination.skip)
       .limit(pagination.limit)
       .populate('categoryId', 'name slug colorToken')
+      .populate('clubId', 'name slug logoFileId logoUrl verified')
       .populate('organizerId', 'name email department'),
     Event.countDocuments(filter),
   ]);
@@ -219,13 +252,18 @@ export async function getEventByIdOrSlug(idOrSlug: string, requester?: IUser) {
   const filter = mongoose.isValidObjectId(idOrSlug) ? { _id: idOrSlug } : { slug: idOrSlug.toLowerCase() };
   const event = await Event.findOne(filter)
     .populate('categoryId', 'name slug colorToken')
+    .populate('clubId', 'name slug tagline logoFileId logoUrl officialEmail instagramHandle verified followersCount')
     .populate('organizerId', 'name email department');
 
   if (!event) throw new NotFoundError('Event not found');
 
   const organizerObj = event.organizerId as unknown as { _id: mongoose.Types.ObjectId };
+  const clubObj = event.clubId as unknown as { _id?: mongoose.Types.ObjectId } | null;
   const isOwnerOrAdmin =
-    requester && (requester.role === 'admin' || organizerObj._id.equals(requester._id));
+    requester &&
+    (requester.role === 'admin' ||
+      organizerObj._id.equals(requester._id) ||
+      (requester.role === 'club_admin' && requester.clubId && clubObj?._id?.equals(requester.clubId)));
 
   if (event.status === 'draft' && !isOwnerOrAdmin) {
     throw new ForbiddenError('Draft events are not publicly visible.');
@@ -243,12 +281,17 @@ export async function getEventByIdOrSlug(idOrSlug: string, requester?: IUser) {
   };
 }
 
+function assertEventManager(event: IEvent, actor: IUser) {
+  if (actor.role === 'admin') return;
+  if (actor.role === 'club_admin' && event.clubId && actor.clubId && event.clubId.equals(actor.clubId)) return;
+  if (event.organizerId.equals(actor._id)) return;
+  throw new ForbiddenError('You can only manage events belonging to your club.');
+}
+
 export async function updateEvent(eventId: string, input: Record<string, unknown>, actor: IUser) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
-  if (actor.role !== 'admin' && !event.organizerId.equals(actor._id)) {
-    throw new ForbiddenError('You can only edit events owned by your account.');
-  }
+  assertEventManager(event, actor);
   if (event.status === 'cancelled' || event.status === 'completed') {
     throw new BadRequestError(`Events in "${event.status}" status cannot be edited.`);
   }
@@ -371,9 +414,7 @@ export async function transitionEventStatus(
 ) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
-  if (actor.role !== 'admin' && !event.organizerId.equals(actor._id)) {
-    throw new ForbiddenError('You can only change status of your own events.');
-  }
+  assertEventManager(event, actor);
 
   if (event.status === targetStatus) {
     return serializeEvent(event);
@@ -448,9 +489,7 @@ export async function transitionEventStatus(
 export async function deleteDraftEvent(eventId: string, actor: IUser) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
-  if (actor.role !== 'admin' && !event.organizerId.equals(actor._id)) {
-    throw new ForbiddenError('You can only delete events owned by your account.');
-  }
+  assertEventManager(event, actor);
   if (event.status !== 'draft') {
     throw new BadRequestError('Only draft events can be deleted. Cancel published events instead.');
   }
@@ -483,9 +522,7 @@ export async function saveEventPoster(
 ) {
   const event = await Event.findById(eventId);
   if (!event) throw new NotFoundError('Event not found');
-  if (actor.role !== 'admin' && !event.organizerId.equals(actor._id)) {
-    throw new ForbiddenError('You can only update posters for your own events.');
-  }
+  assertEventManager(event, actor);
   const oldFileId = event.posterFileId;
   const safeName = `${event.slug}-${Date.now()}.${mimeType.split('/')[1] || 'png'}`.replace(/[^a-zA-Z0-9._-]/g, '');
   const newFileId = await uploadPosterBuffer(buffer, safeName || originalName, mimeType);
