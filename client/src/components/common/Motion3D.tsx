@@ -211,3 +211,224 @@ export function useScrollParallax(speed = 0.14, maxOffset = 90) {
 
   return offset;
 }
+
+/**
+ * Smooth scroll-triggered numeric count-up animation.
+ */
+export function AnimatedCounter({
+  target,
+  suffix = '',
+  duration = 1200,
+  className,
+}: {
+  target: number;
+  suffix?: string;
+  duration?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [value, setValue] = useState(0);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const run = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setValue(Math.round(target * eased));
+        if (t < 1) window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setValue(target);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          run();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
+
+  return (
+    <span ref={ref} className={className}>
+      {value}
+      {suffix}
+    </span>
+  );
+}
+
+/**
+ * Subtle magnetic cursor pull wrapper for buttons & pills.
+ */
+export function MagneticWrap({
+  children,
+  className,
+  strength = 0.24,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    setPos({ x: dx, y: dy });
+  };
+
+  const onLeave = () => setPos({ x: 0, y: 0 });
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      className={cn('inline-block will-change-transform', className)}
+      style={{
+        transform: `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`,
+        transition:
+          pos.x === 0 && pos.y === 0
+            ? 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)'
+            : 'transform 100ms ease-out',
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked horizontal kinetic text band that glides opposite directions as you scroll.
+ */
+export function ScrollKineticBand({
+  items,
+  direction = 1,
+  className,
+}: {
+  items: string[];
+  direction?: 1 | -1;
+  className?: string;
+}) {
+  const [shift, setShift] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setShift(((y * 0.16) % 240) * direction);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [direction]);
+
+  const repeated = [...items, ...items, ...items];
+
+  return (
+    <div className={cn('overflow-hidden whitespace-nowrap select-none', className)} aria-hidden="true">
+      <div
+        className="inline-flex items-center gap-10 will-change-transform"
+        style={{ transform: `translate3d(${shift}px, 0, 0)` }}
+      >
+        {repeated.map((label, idx) => (
+          <span
+            key={`${label}-${idx}`}
+            className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-transparent stroke-word inline-flex items-center gap-10"
+          >
+            <span>{label}</span>
+            <span className="h-3 w-3 rounded-full bg-gradient-to-r from-indigo-500 to-rose-500 opacity-75" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Cursor-following ambient spotlight overlay for dark hero / showcase sections.
+ */
+export function CursorSpotlight({ className }: { className?: string }) {
+  const [pos, setPos] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 40,
+    active: false,
+  });
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      setPos({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100,
+        active: true,
+      });
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className={cn('pointer-events-none absolute inset-0 transition-opacity duration-500', className)}
+      style={{
+        opacity: pos.active ? 1 : 0,
+        background: `radial-gradient(520px circle at ${pos.x}% ${pos.y}%, rgba(99,102,241,0.22), transparent 60%)`,
+      }}
+    />
+  );
+}
+
+/**
+ * Scroll-normalized progress value (0 → 1) for the first viewport height.
+ */
+export function useHeroScrollRatio() {
+  const [ratio, setRatio] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const h = Math.max(480, window.innerHeight * 0.85);
+      setRatio(Math.min(1, Math.max(0, window.scrollY / h)));
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  return ratio;
+}

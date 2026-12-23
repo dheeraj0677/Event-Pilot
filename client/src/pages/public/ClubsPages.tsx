@@ -8,6 +8,7 @@ import { formatDate, getBannerClass } from '../../lib/format';
 import { Category, Club, EventItem } from '../../types';
 import { Badge, Button, Card, EmptyState, ErrorState, inputCls, PageHeader, PageSkeleton } from '../../components/ui';
 import { DemoBadge } from '../../components/common/Shared';
+import { Reveal3D, TiltCard3D } from '../../components/common/Motion3D';
 
 export function ClubsDirectoryPage() {
   const [clubs, setClubs] = useState<Club[]>([]);
@@ -47,36 +48,40 @@ export function ClubsDirectoryPage() {
       ) : clubs.length === 0 ? (
         <EmptyState title="No clubs found" description="Try a different search term or check back soon." />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {clubs.map((c) => (
-            <Link key={c._id} to={`/clubs/${c.slug}`} className="block group">
-              <Card className="p-6 h-full flex flex-col justify-between gap-4 editorial-card-hover">
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="h-12 w-12 rounded-xl bg-[#0F172A] text-[#F6F7FB] flex items-center justify-center font-display font-bold text-xl shrink-0 overflow-hidden">
-                      {c.logoEndpoint ? (
-                        <img src={c.logoEndpoint} alt={c.name} className="w-full h-full object-cover" />
-                      ) : (
-                        c.name.charAt(0)
-                      )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 perspective-1200">
+          {clubs.map((c, idx) => (
+            <Reveal3D key={c._id} delay={(idx % 3) * 85} className="h-full">
+              <TiltCard3D maxTilt={7} className="h-full rounded-2xl">
+                <Link to={`/clubs/${c.slug}`} className="block group h-full">
+                  <Card className="p-6 h-full flex flex-col justify-between gap-4 hover:border-indigo-300 hover:shadow-hover">
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-display font-bold text-xl shrink-0 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                          {c.logoEndpoint ? (
+                            <img src={c.logoEndpoint} alt={c.name} className="w-full h-full object-cover" />
+                          ) : (
+                            c.name.charAt(0)
+                          )}
+                        </div>
+                        {c.isDemoData && <DemoBadge compact />}
+                      </div>
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-[#0F172A] inline-flex items-center gap-1.5 group-hover:text-indigo-600 transition">
+                          {c.name}
+                          {c.verified && <BadgeCheck className="h-4 w-4 text-emerald-500" />}
+                        </h3>
+                        <p className="text-xs text-[#64748B] mt-1">{c.tagline}</p>
+                      </div>
+                      <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">{c.description}</p>
                     </div>
-                    {c.isDemoData && <DemoBadge compact />}
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-[#0F172A] inline-flex items-center gap-1.5 group-hover:underline">
-                      {c.name}
-                      {c.verified && <BadgeCheck className="h-4 w-4 text-[#4F46E5]" />}
-                    </h3>
-                    <p className="text-xs text-[#64748B] mt-1">{c.tagline}</p>
-                  </div>
-                  <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">{c.description}</p>
-                </div>
-                <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#64748B]">
-                  <span>{c.totalEvents || 0} event(s)</span>
-                  <span className="font-medium text-[#0F172A]">{c.followersCount} followers</span>
-                </div>
-              </Card>
-            </Link>
+                    <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#64748B]">
+                      <span>{c.totalEvents || 0} event(s)</span>
+                      <span className="font-semibold text-indigo-600">{c.followersCount} followers</span>
+                    </div>
+                  </Card>
+                </Link>
+              </TiltCard3D>
+            </Reveal3D>
           ))}
         </div>
       )}

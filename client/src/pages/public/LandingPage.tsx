@@ -22,7 +22,16 @@ import { formatDate, getBannerClass } from '../../lib/format';
 import { Category, Club, EventItem } from '../../types';
 import { Badge, Button, Card } from '../../components/ui';
 import { DemoBadge } from '../../components/common/Shared';
-import { Reveal3D, TiltCard3D, useScrollParallax } from '../../components/common/Motion3D';
+import {
+  AnimatedCounter,
+  CursorSpotlight,
+  MagneticWrap,
+  Reveal3D,
+  ScrollKineticBand,
+  TiltCard3D,
+  useHeroScrollRatio,
+  useScrollParallax,
+} from '../../components/common/Motion3D';
 
 const FALLBACK_EVENTS = [
   {
@@ -146,10 +155,11 @@ export function LandingPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [clubs, setClubs] = useState<Club[]>([]);
 
-  // GPU-accelerated scroll parallax offsets
+  // GPU-accelerated scroll parallax & depth ratio
   const gridParallax = useScrollParallax(0.18, 90);
   const heroCardParallax = useScrollParallax(-0.1, 60);
   const orbParallax = useScrollParallax(0.12, 80);
+  const heroRatio = useHeroScrollRatio();
 
   useEffect(() => {
     api.get('/events?limit=3&sort=popular').then((r) => setEvents(r.data?.data || [])).catch(() => {});
@@ -219,7 +229,15 @@ export function LandingPage() {
           <div className="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-violet-600/30 blur-[100px] animate-orb-c" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
+        <CursorSpotlight />
+
+        <div
+          className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24 will-change-transform"
+          style={{
+            transform: `translate3d(0, ${(heroRatio * 28).toFixed(1)}px, 0) scale(${(1 - heroRatio * 0.035).toFixed(3)})`,
+            opacity: Number((1 - heroRatio * 0.28).toFixed(3)),
+          }}
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Copy & Search */}
             <div className="lg:col-span-7">
@@ -255,9 +273,11 @@ export function LandingPage() {
                     className="w-full rounded-xl bg-white/5 pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-400 focus:bg-white/10 outline-none transition"
                   />
                 </div>
-                <Button type="submit" size="lg" className="rounded-xl shadow-glow">
-                  Explore Events <ArrowRight className="h-4 w-4" />
-                </Button>
+                <MagneticWrap strength={0.18}>
+                  <Button type="submit" size="lg" className="rounded-xl shadow-glow sheen-hover">
+                    Explore Events <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </MagneticWrap>
               </form>
 
               {/* Quick Filter Pills */}
@@ -279,20 +299,24 @@ export function LandingPage() {
                 ))}
               </div>
 
-              {/* Crisp Highlight Stats */}
+              {/* Crisp Animated Counter Stats */}
               <div className="hero-enter-delay-3 mt-10 pt-7 border-t border-white/10 grid grid-cols-3 gap-6 max-w-lg">
                 <div>
                   <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                    {displayClubs.length}+
+                    <AnimatedCounter target={displayClubs.length} suffix="+" />
                   </div>
                   <div className="text-[11px] font-medium text-slate-400 mt-0.5">Verified Clubs</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">100%</div>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    <AnimatedCounter target={100} suffix="%" />
+                  </div>
                   <div className="text-[11px] font-medium text-slate-400 mt-0.5">Custom Forms</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">3 Formats</div>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    <AnimatedCounter target={3} suffix=" Formats" duration={900} />
+                  </div>
                   <div className="text-[11px] font-medium text-slate-400 mt-0.5">XLSX &bull; CSV &bull; PDF</div>
                 </div>
               </div>
@@ -496,11 +520,24 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* SCROLL-LINKED KINETIC TYPOGRAPHY RIBBON */}
+      <div className="py-6 sm:py-8 space-y-2 overflow-hidden border-t border-slate-200/70 bg-gradient-to-b from-[#F6F7FB] to-white">
+        <ScrollKineticBand
+          items={['DISCOVER', 'REGISTER', 'CHECK IN', 'EXPORT']}
+          direction={-1}
+        />
+        <ScrollKineticBand
+          items={['HACKATHONS', 'WORKSHOPS', 'CULTURAL NIGHTS', 'CTF LABS']}
+          direction={1}
+        />
+      </div>
+
       {/* 3D SCROLL-CHOREOGRAPHED WORKFLOW SECTION */}
       <section className="relative bg-[#0B1020] text-white py-16 lg:py-20 overflow-hidden border-y border-white/10">
         <div className="hero-grid absolute inset-0 opacity-35 pointer-events-none" />
         <div className="absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-indigo-500/20 blur-[90px] animate-orb-a pointer-events-none" />
         <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-rose-500/15 blur-[90px] animate-orb-b pointer-events-none" />
+        <CursorSpotlight />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal3D>
@@ -605,7 +642,7 @@ export function LandingPage() {
                   </p>
                 </div>
                 <div className="relative flex flex-wrap gap-3">
-                  <Link to="/register"><Button size="lg">Create Student Account</Button></Link>
+                  <MagneticWrap><Link to="/register"><Button size="lg" className="sheen-hover">Create Student Account</Button></Link></MagneticWrap>
                   <Link to="/login"><Button variant="outline" size="lg">Student Login</Button></Link>
                 </div>
               </Card>
@@ -633,11 +670,13 @@ export function LandingPage() {
                   </div>
                 </div>
                 <div className="relative">
-                  <Link to="/login/club">
-                    <Button variant="secondary" size="lg">
-                      Club Admin Login <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
+                  <MagneticWrap>
+                    <Link to="/login/club">
+                      <Button variant="secondary" size="lg" className="sheen-hover">
+                        Club Admin Login <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </Link>
+                  </MagneticWrap>
                 </div>
               </div>
             </TiltCard3D>

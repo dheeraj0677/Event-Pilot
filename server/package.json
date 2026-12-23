@@ -10,6 +10,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "seed": "tsx src/seeds/runSeed.ts",
+    "seed:manual": "tsx src/seeds/runSeed.ts --manual",
     "test": "vitest run",
     "test:watch": "vitest"
   },

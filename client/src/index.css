@@ -186,12 +186,60 @@
   .animate-orb-a,
   .animate-orb-b,
   .animate-orb-c,
+  .animate-gradient-x,
   .hero-enter,
   .hero-enter-delay-1,
   .hero-enter-delay-2,
   .hero-enter-delay-3 {
     animation: none !important;
   }
+}
+
+/* Hollow kinetic scroll-linked display typography */
+.stroke-word {
+  -webkit-text-stroke: 1.5px rgba(79, 70, 229, 0.24);
+  color: transparent;
+  transition: color 300ms ease, -webkit-text-stroke-color 300ms ease;
+}
+
+.stroke-word:hover {
+  -webkit-text-stroke-color: rgba(244, 63, 94, 0.55);
+}
+
+/* Diagonal sheen shimmer sweep on hover */
+.sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-hover::after {
+  content: '';
+  position: absolute;
+  inset: -40% -120%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-60%);
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sheen-hover:hover::after {
+  transform: translateX(65%);
+}
+
+/* Subtle animated gradient shift */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradientShift 7s ease infinite;
 }
 
 /* Vivid event cover art palettes */

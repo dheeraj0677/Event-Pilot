@@ -6,6 +6,7 @@ import { formatDate, getBannerClass } from '../../lib/format';
 import { Category, Club, EventItem } from '../../types';
 import { Badge, Button, Card, EmptyState, ErrorState, inputCls, PageHeader, Skeleton } from '../../components/ui';
 import { DemoBadge } from '../../components/common/Shared';
+import { Reveal3D, TiltCard3D } from '../../components/common/Motion3D';
 
 const TIME_WINDOWS = [
   { key: '', label: 'All Events' },
@@ -126,47 +127,59 @@ export function EventsPage() {
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.map((ev) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 perspective-1200">
+            {events.map((ev, idx) => {
               const cat = typeof ev.categoryId === 'object' ? (ev.categoryId as Category) : null;
               const clubObj = typeof ev.clubId === 'object' && ev.clubId ? (ev.clubId as Club) : null;
               const pct = ev.maxCapacity > 0 ? Math.min(100, Math.round((ev.reservedSeats / ev.maxCapacity) * 100)) : 0;
               return (
-                <Link key={ev._id} to={`/events/${ev.slug}`} className="group block">
-                  <Card className="overflow-hidden h-full flex flex-col editorial-card-hover">
-                    <div className={`h-36 p-5 flex flex-col justify-between text-white relative ${getBannerClass(cat?.colorToken)}`}>
-                      {ev.posterEndpoint && <img src={ev.posterEndpoint} alt={ev.title} className="absolute inset-0 w-full h-full object-cover" />}
-                      <div className="relative flex justify-between items-start gap-2">
-                        <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-[#0F172A]">
-                          {cat?.name || 'Event'}
-                        </span>
-                        {ev.isDemoData && <DemoBadge compact />}
-                      </div>
-                      <h3 className="relative font-display text-xl font-semibold leading-tight group-hover:underline">{ev.title}</h3>
-                    </div>
+                <Reveal3D key={ev._id} delay={(idx % 3) * 85} className="h-full">
+                  <TiltCard3D maxTilt={6} className="h-full rounded-2xl">
+                    <Link to={`/events/${ev.slug}`} className="group block h-full">
+                      <Card className="overflow-hidden h-full flex flex-col hover:border-indigo-300 hover:shadow-hover">
+                        <div className={`h-36 p-5 flex flex-col justify-between text-white relative ${getBannerClass(cat?.colorToken)}`}>
+                          {ev.posterEndpoint && <img src={ev.posterEndpoint} alt={ev.title} className="absolute inset-0 w-full h-full object-cover" />}
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                          <div className="relative flex justify-between items-start gap-2">
+                            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-[#0F172A]">
+                              {cat?.name || 'Event'}
+                            </span>
+                            {ev.isDemoData && <DemoBadge compact />}
+                          </div>
+                          <h3 className="relative font-display text-xl font-bold leading-tight group-hover:text-indigo-200 transition">{ev.title}</h3>
+                        </div>
 
-                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1 truncate">
-                            <BadgeCheck className="h-3.5 w-3.5 text-[#4F46E5] shrink-0" />
-                            <span className="truncate">{clubObj?.name || 'Campus Event'}</span>
-                          </span>
-                          <Badge status={ev.status} />
+                        <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                          <div className="space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-[#0F172A] inline-flex items-center gap-1 truncate">
+                                <BadgeCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                                <span className="truncate">{clubObj?.name || 'Campus Event'}</span>
+                              </span>
+                              <Badge status={ev.status} />
+                            </div>
+                            <p className="text-xs text-[#475569] line-clamp-2">{ev.description}</p>
+                            <div className="space-y-1 text-xs text-[#64748B]">
+                              <div className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-indigo-500" /> {formatDate(ev.eventDate)} &bull; {ev.startTime}</div>
+                              <div className="flex items-center gap-1.5 truncate"><MapPin className="h-3.5 w-3.5 text-rose-500 shrink-0" /> {ev.venue}</div>
+                              <div className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-slate-400" /> {ev.reservedSeats} / {ev.maxCapacity} {ev.capacityUnit === 'TEAM' ? 'teams' : 'seats'}</div>
+                            </div>
+                          </div>
+                          <div className="h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${
+                                pct >= 100
+                                  ? 'bg-gradient-to-r from-amber-500 to-orange-500'
+                                  : 'bg-gradient-to-r from-indigo-500 to-violet-500'
+                              }`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
                         </div>
-                        <p className="text-xs text-[#475569] line-clamp-2">{ev.description}</p>
-                        <div className="space-y-1 text-xs text-[#64748B]">
-                          <div className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> {formatDate(ev.eventDate)} &bull; {ev.startTime}</div>
-                          <div className="flex items-center gap-1.5 truncate"><MapPin className="h-3.5 w-3.5 shrink-0" /> {ev.venue}</div>
-                          <div className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> {ev.reservedSeats} / {ev.maxCapacity} {ev.capacityUnit === 'TEAM' ? 'teams' : 'seats'}</div>
-                        </div>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
-                        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[#D97706]' : 'bg-[#0F172A]'}`} style={{ width: `${pct}%` }} />
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
+                      </Card>
+                    </Link>
+                  </TiltCard3D>
+                </Reveal3D>
               );
             })}
           </div>
