@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { getDashboardPathForRole, useAuth } from '../../context/AuthContext';
 import { BrandMark } from '../common/Shared';
-import { ScrollProgressBar } from '../common/Motion3D';
+import { BackToTopButton, ScrollProgressBar } from '../common/Motion3D';
 import { Button } from '../ui';
 
 export function PublicLayout() {
@@ -113,6 +113,7 @@ export function PublicLayout() {
           <span>Built for students &amp; verified campus clubs.</span>
         </div>
       </footer>
+      <BackToTopButton />
     </div>
   );
 }

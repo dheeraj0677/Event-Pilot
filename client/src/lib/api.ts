@@ -5,6 +5,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 export const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -103,6 +104,16 @@ export function getApiErrorMessage(err: unknown, fallback = 'Something went wron
       if (first) return `${first[0]}: ${first[1][0]}`;
     }
     if (data?.error?.message) return data.error.message;
+
+    // Friendly message when the backend API is offline or Vite proxy returns an empty 5xx error
+    const status = err.response?.status;
+    if (!err.response || err.code === 'ECONNABORTED' || err.code === 'ERR_NETWORK') {
+      return 'Cannot reach the EventPilot API server. Make sure the backend is running on port 5000 and MongoDB is connected.';
+    }
+    if (status && [500, 502, 503, 504].includes(status) && !data?.error) {
+      return 'The backend API server is currently unavailable (port 5000). Connect MongoDB in server/.env and start the server to continue.';
+    }
+
     if (err.message) return err.message;
   }
   if (err instanceof Error) return err.message;

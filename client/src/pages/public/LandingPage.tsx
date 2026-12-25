@@ -95,10 +95,14 @@ const CLUB_GRADIENTS = [
 ];
 
 const FALLBACK_CLUBS = [
-  { _id: 'c1', slug: 'codecraft-club', name: 'CodeCraft Club', tagline: 'Competitive coding & systems nights', events: 2 },
-  { _id: 'c2', slug: 'gdg-vitap', name: 'Google Developer Group VIT-AP', tagline: 'Cloud, AI/ML study jams & labs', events: 2 },
-  { _id: 'c3', slug: 'robotics-makers', name: 'Robotics & Makers Society', tagline: 'Autonomous bots & hardware prototypes', events: 1 },
-  { _id: 'c4', slug: 'shutter-lens', name: 'Shutter & Lens Club', tagline: 'Photography & design bootcamps', events: 1 },
+  { _id: 'c1', slug: 'newspaper-club', name: 'Newspaper Club', tagline: 'Campus journalism, editorial stories & photography', events: 1 },
+  { _id: 'c2', slug: 'chaitra-telugu-association', name: 'Chaitra Telugu Association', tagline: 'Telugu literature, cinema, music & cultural nights', events: 1 },
+  { _id: 'c3', slug: 'iete-vitap', name: 'IETE VIT-AP Chapter', tagline: 'Electronics, embedded systems & IoT hardware sprints', events: 1 },
+  { _id: 'c4', slug: 'null-chapter', name: 'Null Chapter', tagline: 'Cybersecurity labs, CTFs & AppSec briefings', events: 1 },
+  { _id: 'c5', slug: 'csi-chapter', name: 'CSI Chapter', tagline: 'System design, cloud workshops & full-stack jams', events: 1 },
+  { _id: 'c6', slug: 'codecraft-club', name: 'CodeCraft Club', tagline: 'Competitive coding & systems nights', events: 2 },
+  { _id: 'c7', slug: 'gdg-vitap', name: 'Google Developer Group VIT-AP', tagline: 'Cloud, AI/ML study jams & labs', events: 2 },
+  { _id: 'c8', slug: 'robotics-makers', name: 'Robotics & Makers Society', tagline: 'Autonomous bots & hardware prototypes', events: 1 },
 ];
 
 const TICKER_ITEMS = [
